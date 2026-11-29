@@ -43,6 +43,10 @@ for p in PUBLIC:
         fail.append("%s lost the partner tools in the footer" % p)
     if 'class="sv-notes"' not in t:
         fail.append("%s footer notices are not one paragraph" % p)
+    if 'class="jump"' in t:
+        fail.append("%s carries an On this page strip (removed 29 Nov 2026)" % p)
+    if 'class="statusbar"' in t:
+        fail.append("%s carries the event status strip (removed 29 Nov 2026)" % p)
 for p in ["method.html", "architecture.html", "layer3.html", "access-explained.html"]:
     if "story.css" in read(p):
         fail.append("%s loads story.css but is not a public band page" % p)
