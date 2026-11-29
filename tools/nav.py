@@ -67,10 +67,12 @@ REFKEYS = [k for k, _ in REFERENCE]
 
 # In-page jump strips, only on pages long enough to need one. Labels are keys
 # jump.<page>.<n> in the dictionary.
-JUMP = {
-    "flood":    ["#overview", "#summary", "#helplines", "#tools", "#guidance", "#coordination"],
-    "referral": ["#helplines", "#find", "#map", "#staff"],
-}
+# 29 Nov 2026: the "On this page" strips on Flood Response and Referral
+# Directory were removed. They appeared on two pages only, so the header was
+# taller there than everywhere else and read as clutter. The section anchors
+# (#helplines, #coordination, ...) stay in the pages, so every link into a
+# section still lands. Add a page here only if the whole site gets strips.
+JUMP = {}
 
 # Unlisted draft pages (preview/) carry their own key so they get no jump
 # strip, and light the band item of the page they preview.
