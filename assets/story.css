@@ -21,7 +21,16 @@ body.story{
   --sv-mute:#5c6769; --sv-line:#eee3d3;
   --sv-frame:1280px; --sv-pad:32px; --sv-r:28px;
   background:var(--sv-cream); color:var(--sv-ink);
+  /* The site's own tokens (design.css) follow the story palette, so every
+     page's existing sections, links and chips change colour with the chrome
+     instead of keeping the old blue beside the new teal (29 Nov 2026). */
+  --wh:#e8a33d; --wh-2:#f3c77a; --wh-3:#f3c77a; --wh-b:#eadcc6; --wh-t:#f6efe3;
+  --wh-d:#0e3b43; --wh-dd:#08262b; --wh-tx:#0e3b43; --wh-on:#0e3b43; --hc-ink:#1f2a2c;
+  /* one frame for chrome and content, so page text lines up under the logo */
+  --frame:1280px; --gutter:var(--sv-pad);
 }
+/* a short page (Videos) shows no empty band under the footer */
+body.story .gfoot{box-shadow:0 60vh 0 60vh var(--sv-deep)}
 body.story p, body.story li, body.story h3{text-align:justify;hyphens:none;overflow-wrap:normal}
 
 /* ---------------------------------------------------------------- chrome */

@@ -74,7 +74,7 @@ JUMP = {
 
 # Unlisted draft pages (preview/) carry their own key so they get no jump
 # strip, and light the band item of the page they preview.
-BAND_ON = {"preview": "referral", "homepreview": "home"}
+BAND_ON = {"preview": "referral"}
 
 # Every visible string in these blocks is a dictionary key (assets/i18n-strings.js)
 # and the elements are written EMPTY, as on every keyed page: the dictionary is
@@ -102,10 +102,6 @@ MAST = '''<div class="topline">
       <b>Mental Health &amp; Psychosocial Support</b>
       <span>मानसिक स्वास्थ्य र मनोसामाजिक सहयोग</span>
     </div>
-    <div class="right">
-      <a class="gbtn out" href="{hub}" data-i18n="mast.hub"></a>
-      <a class="gbtn crimson" href="{forms}" data-i18n="nav.forms"></a>
-    </div>
   </div>
 </header>'''
 
@@ -114,9 +110,13 @@ MAST = '''<div class="topline">
 # still to be agreed is said where it applies -- a chip on the item itself --
 # not in a red band over every page.
 
+# 29 Nov 2026: the coordination hub and the field forms are for partners with
+# access, not the public, so the masthead no longer carries their buttons; they
+# stay in the footer's "Working tools" column on every page.
+
 def top_block(key):
     out = []
-    out.append(MAST.format(home="./", hub="hub/", forms="form/"))
+    out.append(MAST.format(home="./"))
     # the band's labels already carry both languages, stacked
     out.append('<nav class="navband" aria-label="Sections of this site" data-i18n-skip>')
     out.append('  <div class="in">')
@@ -191,11 +191,12 @@ FOOT = '''<footer class="gfoot">
   </div>
 </footer>'''
 
-# Story pages (the direction C design, tried on the preview first) fold the
+# Story pages (the direction C design, live on the seven public pages since
+# 29 Nov 2026 after the preview was approved) fold the
 # three closing notices -- who and when, what the site holds, how visits are
 # counted -- into ONE paragraph, so the footer stays short (29 Nov 2026). Same
 # keys, same order; only the wrapping changes. Every other page keeps FOOT.
-STORY_FOOT_KEYS = {"homepreview"}
+STORY_FOOT_KEYS = {"home", "contact", "flood", "iec", "referral", "resources", "videos"}
 
 def foot_block(key):
     if key in STORY_FOOT_KEYS:
