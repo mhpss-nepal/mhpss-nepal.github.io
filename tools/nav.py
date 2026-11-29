@@ -114,7 +114,49 @@ MAST = '''<div class="topline">
 # still to be agreed is said where it applies -- a chip on the item itself --
 # not in a red band over every page.
 
+# The story design layer (direction C, 29 Nov 2026) uses ONE slim bar instead
+# of topline + masthead + band: the mark and name, the band's items, Learning
+# and the language switch, in a single row (two rows on a phone). Same hooks
+# as the full masthead -- [data-mark], [data-i18n-toggle], .navband, .nav-home,
+# .nav-middle, .nav-learning -- so mark.js and i18n.js work unchanged. The
+# coordination hub and field forms are not in it: they are for partners with
+# access and stay in the footer (decided 29 Nov 2026). Keys listed here get the
+# slim bar; every other page keeps the full masthead until the swap.
+STORY_KEYS = {"homepreview"}
+
+def story_bar(key):
+    out = ['<nav class="navband sv-bar" aria-label="Sections of this site" data-i18n-skip>',
+           '  <div class="in">',
+           '    <a class="sv-id" href="./"><span data-mark="38"></span><b>MHPSS Nepal</b></a>',
+           '    <span data-i18n-toggle class="langslot"></span>']
+    for k, en, np, href in NAV:
+        if k == 'contact':
+            out.append('    <div class="nav-middle">')
+        if k == 'learning':
+            out.append('    </div>')
+        classes = []
+        if k == 'home':
+            classes.append('nav-home')
+        if k == 'learning':
+            classes.append('nav-learning')
+        active = k == BAND_ON.get(key, key)
+        if active:
+            classes.append('on')
+        attrs = (' class="%s"' % ' '.join(classes)) if classes else ''
+        if active:
+            attrs += ' aria-current="page"'
+        icon = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+                '<path d="M12 5C8 2 4 3 2 4v15c3-2 7-2 10 0 3-2 7-2 10 0V4c-2-1-6-2-10 1Z"/>'
+                '<path d="M12 5v14"/></svg>') if k == 'learning' else ''
+        label = '<span class="nav-label"><b>%s</b><i>%s</i></span>' % (en, np) if icon else '<b>%s</b><i>%s</i>' % (en, np)
+        out.append('    <a%s href="%s">%s%s</a>' % (attrs, href, icon, label))
+    out.append('  </div>')
+    out.append('</nav>')
+    return "\n".join(out)
+
 def top_block(key):
+    if key in STORY_KEYS:
+        return story_bar(key)
     out = []
     out.append(MAST.format(home="./", hub="hub/", forms="form/"))
     # the band's labels already carry both languages, stacked

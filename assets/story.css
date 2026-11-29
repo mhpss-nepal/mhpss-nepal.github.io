@@ -277,3 +277,64 @@ body.story .sv-sand .golinks a{color:var(--sv-teal);font-weight:700}
    #0e3b43 on #fbf7f0 11.4 · #0e3b43 on #e8a33d 5.64 · #8a510b on #fbf7f0 ~5.7
    #3d4a4c on #fbf7f0 8.62 · #5c6769 on #fbf7f0 5.46 · #fff on #0e3b43 12.17
    #d6e3e1 on #0e3b43 9.24 · #f3c77a on #0e3b43 7.69 · #c9d8d6 on #08262b 10.8 · #8fa5a3 on #08262b 6.11 */
+
+/* ======================================================= slim bar + foot
+   29 Nov 2026: the header was too tall (three bands, ~175 px). On story
+   pages tools/nav.py writes ONE bar (nav.sv-bar): mark and name, the menu,
+   Learning and the language switch -- 64 px on a laptop, two short rows on
+   a phone. The footer is folded the same way: name, links and the quiet
+   partner tools on one line, the two notices below in small type. */
+body.story .sv-bar{background:var(--sv-teal);box-shadow:none;position:sticky;top:0;z-index:20}
+body.story .sv-bar .in{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;min-height:64px;
+  max-width:var(--sv-frame);margin:0 auto;padding:0 var(--sv-pad)}
+body.story .sv-bar a.sv-id,body.story .sv-bar a.sv-id:first-child{order:0;flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:10px;
+  min-height:0;padding:0 18px 0 0;margin-right:6px;box-shadow:none;background:transparent;justify-content:flex-start}
+body.story .sv-bar .sv-id [data-mark]{flex:0 0 38px;width:38px;height:38px;line-height:0;display:block}
+body.story .sv-bar .sv-id [data-mark] svg{display:block;width:100%;height:100%}
+body.story .sv-bar .sv-id b,html[data-lang="ne"] body.story .sv-bar .sv-id b{display:inline;font-size:19px;font-weight:800;color:#fff}
+body.story .sv-bar .sv-id:hover{box-shadow:none}
+body.story .sv-bar .nav-home{order:1;min-height:64px}
+body.story .sv-bar .nav-middle{order:2;flex:1 1 auto;min-width:0}
+body.story .sv-bar .nav-middle a{min-height:64px}
+body.story .sv-bar a.nav-learning{order:3;margin:0 0 0 auto;min-height:40px}
+body.story .sv-bar .langslot{order:4;flex:0 0 auto;margin-left:12px}
+body.story .sv-bar #i18nbar{border-color:rgba(255,255,255,.55)}
+body.story .sv-bar #i18nbar button{padding:6px 11px;font-size:12px}
+body.story .sv-bar #i18nbar button[aria-pressed="false"]{background:transparent!important;color:#fff!important}
+body.story .sv-bar #i18nbar button[aria-pressed="true"]{background:#fff!important;color:var(--sv-teal)!important}
+
+body.story .gfoot .in{display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:center;padding:26px var(--sv-pad) 22px}
+body.story .gfoot .fid{padding:0;margin:0;border:0;gap:10px}
+body.story .gfoot .fid [data-mark]{flex-basis:30px;width:30px;height:30px}
+body.story .gfoot .fid-t b{font-size:16px}
+body.story .gfoot .fid-t span{font-size:11px;margin-top:1px}
+body.story .gfoot .cols{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:8px 32px;padding:0;margin:0;border:0}
+body.story .gfoot .cols > div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+body.story .gfoot .cols > div:first-child h4{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.story .gfoot .cols h4{margin:0}
+body.story .gfoot .cols p{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;line-height:1.5}
+body.story .gfoot .cols p br{display:none}
+body.story .gfoot .in > p{grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.6;color:#a9bcba}
+body.story .gfoot .in > p:first-of-type{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:4px}
+
+@media (max-width:1240px){
+  body.story .sv-bar .nav-middle{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+}
+@media (max-width:1000px){
+  body.story .sv-bar .in{flex-wrap:wrap;gap:0 6px;padding-top:8px}
+  body.story .sv-bar a.sv-id,body.story .sv-bar a.sv-id:first-child{flex:1 0 calc(100% - 140px);min-height:44px}
+  body.story .sv-bar .langslot{order:1;margin-left:auto}
+  body.story .sv-bar .nav-home{order:2;min-height:46px}
+  body.story .sv-bar .nav-middle{order:3;flex:1 1 0}
+  body.story .sv-bar .nav-middle a{min-height:46px}
+  body.story .sv-bar a.nav-learning{order:4;margin-left:6px;min-height:36px}
+  body.story .gfoot .in{grid-template-columns:1fr}
+  body.story .gfoot .cols{justify-content:flex-start}
+}
+@media (max-width:640px){
+  body.story .sv-bar .in{padding:6px var(--sv-pad) 0}
+  body.story .sv-bar .sv-id b{font-size:17px}
+  body.story .sv-bar .sv-id [data-mark]{flex-basis:32px;width:32px;height:32px}
+  body.story .sv-bar a.nav-learning .nav-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  body.story .sv-bar a.nav-learning{padding:0 10px}
+}
