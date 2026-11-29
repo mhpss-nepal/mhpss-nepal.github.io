@@ -307,3 +307,7 @@ body.story .gfoot .in > p:first-of-type{grid-column:1/-1;border-top:1px solid rg
   body.story .gfoot .cols{justify-content:flex-start}
   body.story .gfoot .in > p{grid-column:1/-1}
 }
+
+/* the three closing notices as one paragraph (nav.py, STORY_FOOT_KEYS) */
+body.story .gfoot .in > p.sv-notes{grid-column:1/-1;margin:4px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);
+  font-size:12.5px;line-height:1.6;color:#a9bcba;align-self:start}
