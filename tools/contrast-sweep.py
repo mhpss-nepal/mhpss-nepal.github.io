@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 import json, sys
 B = sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:9063"
 PAGES=["/","/flood-response.html","/iec.html","/referral-directory.html",
-       "/resources.html","/videos.html","/contact-us.html","/method.html","/architecture.html","/access-explained.html","/layer3.html"]
+       "/resources.html","/videos.html","/contact-us.html","/method.html","/architecture.html","/access-explained.html","/layer3.html","/preview/home.html"]
 # the hub and the forms: swept in their own repositories since 17 Sep 2026
 JS = """() => {
   const lum = c => { const m=c.match(/[\\d.]+/g); if(!m) return null;
