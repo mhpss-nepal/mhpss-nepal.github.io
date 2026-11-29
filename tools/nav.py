@@ -187,6 +187,7 @@ FOOT = '''<footer class="gfoot">
     </div>
     <p><span data-i18n="foot.draft" data-i18n-html></span> <span data-i18n="foot.updated"></span> <span data-updated data-i18n-skip></span></p>
     <p data-i18n="foot.privacy"></p>
+    <p data-i18n="foot.visits"></p>
   </div>
 </footer>'''
 
