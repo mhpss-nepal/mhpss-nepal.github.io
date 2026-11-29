@@ -277,3 +277,33 @@ body.story .sv-sand .golinks a{color:var(--sv-teal);font-weight:700}
    #0e3b43 on #fbf7f0 11.4 · #0e3b43 on #e8a33d 5.64 · #8a510b on #fbf7f0 ~5.7
    #3d4a4c on #fbf7f0 8.62 · #5c6769 on #fbf7f0 5.46 · #fff on #0e3b43 12.17
    #d6e3e1 on #0e3b43 9.24 · #f3c77a on #0e3b43 7.69 · #c9d8d6 on #08262b 10.8 · #8fa5a3 on #08262b 6.11 */
+
+/* ============================================================ folded foot
+   29 Nov 2026: the footer was too tall (about 520 px on a laptop). Same
+   markup tools/nav.py writes; CSS folds it: name, site links and the quiet
+   partner tools on one line, the notices below in small type, side by side
+   on wide screens. */
+body.story .gfoot .in{display:grid;grid-template-columns:auto 1fr;gap:10px 40px;align-items:center;padding:24px var(--sv-pad) 20px}
+body.story .gfoot .fid{padding:0;margin:0;border:0;gap:10px}
+body.story .gfoot .fid [data-mark]{flex-basis:30px;width:30px;height:30px}
+body.story .gfoot .fid-t b{font-size:16px}
+body.story .gfoot .fid-t span{font-size:11px;margin-top:1px}
+body.story .gfoot .cols{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:8px 32px;padding:0;margin:0;border:0}
+body.story .gfoot .cols > div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+body.story .gfoot .cols > div:first-child h4{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.story .gfoot .cols h4{margin:0}
+body.story .gfoot .cols p{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;line-height:1.5}
+body.story .gfoot .cols p br{display:none}
+body.story .gfoot .in > p{margin:0;font-size:12.5px;line-height:1.55;color:#a9bcba}
+body.story .gfoot .in > p:first-of-type{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;margin-top:4px}
+@media (min-width:1201px){
+  body.story .gfoot .in{grid-template-columns:1fr 1fr}
+  body.story .gfoot .fid{grid-column:1;grid-row:1}
+  body.story .gfoot .cols{grid-column:1/-1;grid-row:1;justify-self:end}
+  body.story .gfoot .in > p{align-self:start}
+}
+@media (max-width:1200px){
+  body.story .gfoot .in{grid-template-columns:1fr}
+  body.story .gfoot .cols{justify-content:flex-start}
+  body.story .gfoot .in > p{grid-column:1/-1}
+}
