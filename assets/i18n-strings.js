@@ -1211,7 +1211,7 @@ window.I18N_STRINGS = {
     "foot.privacy": "This website presents programme-level information only. It holds no names, no client identifiers and no case information of any kind. The WHO Nepal logo and the emblem of Nepal appear on the Contact page, among the contributing organisations; the emblem also appears on the Government’s own materials reproduced on the IEC page. The mark in the masthead is an original one.",
     "foot.visits": "Visits to this website are counted with GoatCounter, an open-source counter. It sets no cookies, does not store IP addresses and keeps totals only, so no visitor can be identified.",
     "story.pv": "<b>Preview</b> of a new design for the home page, for review. The live home page has not changed. This page is not in the menu and is not shown to search engines.",
-    "story.hero.title": "MHPSS for the Rasuwa–Bhotekoshi flood response",
+    "story.hero.title": "MHPSS for the <span class=\"nw\">Rasuwa–Bhotekoshi</span> <span class=\"nw\">flood response</span>",
     "story.hero.sub": "Who to call and where to refer.",
     "story.hero.photo": "Nuwakot, 5 October 2026",
     "story.hl.title": "Helplines that can be called today",
