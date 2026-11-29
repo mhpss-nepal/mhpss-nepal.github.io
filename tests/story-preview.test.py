@@ -23,7 +23,7 @@ css = re.sub(r"/\*.*?\*/", " ", read("assets/story.css"), flags=re.S)
 for sel, _ in re.findall(r"([^{}@]+)\{([^{}]*)\}", css):
     for one in sel.split(","):
         one = one.strip()
-        if one and not one.startswith(("body.story", "from", "to")) and not re.match(r"^\d", one):
+        if one and not re.search(r"(^|\s)body\.story\b", one) and not one.startswith(("from", "to")) and not re.match(r"^\d", one):
             fail.append("assets/story.css: rule not scoped to body.story: %s" % one[:60])
 
 LIVE = ["index.html", "flood-response.html", "iec.html", "referral-directory.html",

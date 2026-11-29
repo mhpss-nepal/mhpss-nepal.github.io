@@ -25,26 +25,46 @@ body.story{
 body.story p, body.story li, body.story h3{text-align:justify;hyphens:none;overflow-wrap:normal}
 
 /* ---------------------------------------------------------------- chrome */
+/* One calm header instead of three bands that each repeat the group's name.
+   Only CSS changes here: the markup stays what tools/nav.py writes, so every
+   hook the scripts use is still there.
+   - the topline keeps the language switch only; its label repeated the
+     hero's stamp and the masthead
+   - the masthead's centred bilingual title is hidden for the same reason
+   - the band shows ONE language at a time and follows the switch
+     (html[data-lang], set by i18n.js): English labels in ENG, Nepali in NEP.
+     Both are still in the markup, so nothing is lost for a screen reader
+     or for the translation worksheet. */
 body.story .topline{background:var(--sv-deep)}
+body.story .topline .in{max-width:var(--sv-frame);padding:5px var(--sv-pad);justify-content:flex-end}
+body.story .topline .tl-l{display:none}
 body.story .topline #i18nbar button[aria-pressed="true"]{color:var(--sv-deep)!important}
 body.story .gov{background:var(--sv-teal);border-bottom:0}
-body.story .gov .in{max-width:var(--sv-frame);padding:14px var(--sv-pad)}
+body.story .gov .in{max-width:var(--sv-frame);padding:16px var(--sv-pad) 10px}
+body.story .gov .mid{display:none}
 body.story .gov .id b{color:#fff}
 body.story .gov .id .place{color:#d6e3e1}
-body.story .gov .mid b{color:#fff}
-body.story .gov .mid span{color:#d6e3e1}
 body.story .gov .gbtn{border-radius:999px}
 body.story .gov .gbtn.out{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 body.story .gov .gbtn.crimson{background:var(--sv-gold);color:var(--sv-teal);border-color:var(--sv-gold)}
-body.story .navband{background:var(--sv-teal);border-bottom:0;border-top:1px solid rgba(255,255,255,.12)}
-body.story .navband .in{max-width:var(--sv-frame);padding:0 var(--sv-pad)}
-body.story .navband a:first-child{border-left:0}
-body.story .navband a{border-right:0}
-body.story .navband a i{color:#d6e3e1}
-body.story .navband a.on{background:transparent;box-shadow:inset 0 -4px 0 var(--sv-gold)}
-body.story .navband a.on i{color:#f3c77a}
-body.story .navband a.nav-learning{background:var(--sv-gold);color:var(--sv-teal);border-color:var(--sv-gold);border-radius:999px;box-shadow:none}
-body.story .navband a.nav-learning i{color:var(--sv-teal)}
+
+body.story .navband{background:var(--sv-teal);border-bottom:0;border-top:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+body.story .navband .in{max-width:var(--sv-frame);padding:0 var(--sv-pad);gap:4px}
+body.story .navband a,body.story .navband a:first-child{border:0;background:transparent;min-height:54px;padding:0 14px;
+  flex-direction:row;align-items:center;color:#fff;box-shadow:none}
+body.story .navband a b,body.story .navband a i{font-size:16px;font-weight:600;line-height:1.2;color:#fff;white-space:nowrap;font-style:normal}
+body.story .navband a i{display:none}
+html[data-lang="ne"] body.story .navband a b{display:none}
+html[data-lang="ne"] body.story .navband a i{display:inline}
+body.story .navband a:hover{background:transparent;color:#fff;box-shadow:inset 0 -3px 0 rgba(255,255,255,.45)}
+body.story .navband a.on,body.story .navband a[aria-current="page"]{background:transparent;box-shadow:inset 0 -4px 0 var(--sv-gold)}
+body.story .navband a.on b,body.story .navband a.on i{color:#fff;font-weight:700}
+body.story .navband a.nav-learning{background:var(--sv-gold);color:var(--sv-teal);border:0;border-radius:999px;
+  min-height:40px;margin:7px 0 7px auto;padding:0 18px;gap:8px;box-shadow:none}
+body.story .navband a.nav-learning b,body.story .navband a.nav-learning i{color:var(--sv-teal);font-weight:700}
+body.story .navband a.nav-learning:hover{background:#f3c77a;box-shadow:none}
+body.story .navband a.nav-learning svg{width:20px;height:20px}
+body.story .navband a:focus-visible{outline:3px solid var(--sv-gold);outline-offset:-3px}
 
 body.story .gfoot{background:var(--sv-deep);color:#c9d8d6;margin-top:0;border-top:5px solid var(--sv-gold)}
 body.story .gfoot .in{max-width:var(--sv-frame);padding:48px var(--sv-pad) 44px}
@@ -207,6 +227,10 @@ body.story .sv-sand .golinks a{color:var(--sv-teal);font-weight:700}
   body.story .gov .id .place{font-size:12.5px}
   body.story .gov .right{width:100%;margin-left:0}
   body.story .gov .right .gbtn{flex:1 1 0;text-align:center;padding:8px 10px;font-size:14px}
+  body.story .navband a,body.story .navband a:first-child{min-height:48px;padding:0 10px}
+  body.story .navband a b,body.story .navband a i{font-size:15px}
+  body.story .navband a.nav-learning{padding:0 12px;min-height:36px}
+  body.story .navband .nav-middle{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
   body.story .sv-hero{min-height:440px}
   body.story .sv-hero .sv-wrap{padding-top:36px;padding-bottom:128px}
   body.story .sv-hero .sv-cap{bottom:100px;right:var(--sv-pad);font-size:12px}
