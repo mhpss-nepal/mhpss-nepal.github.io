@@ -191,7 +191,20 @@ FOOT = '''<footer class="gfoot">
   </div>
 </footer>'''
 
+# Story pages (the direction C design, tried on the preview first) fold the
+# three closing notices -- who and when, what the site holds, how visits are
+# counted -- into ONE paragraph, so the footer stays short (29 Nov 2026). Same
+# keys, same order; only the wrapping changes. Every other page keeps FOOT.
+STORY_FOOT_KEYS = {"homepreview"}
+
 def foot_block(key):
+    if key in STORY_FOOT_KEYS:
+        one = ('    <p class="sv-notes"><span data-i18n="foot.draft" data-i18n-html></span> '
+               '<span data-i18n="foot.updated"></span> <span data-updated data-i18n-skip></span>. '
+               '<span data-i18n="foot.privacy"></span> <span data-i18n="foot.visits"></span></p>')
+        start = FOOT.index('    <p><span data-i18n="foot.draft"')
+        end = FOOT.index('  </div>\n</footer>')
+        return FOOT[:start] + one + "\n" + FOOT[end:]
     return FOOT
 
 # ------------------------------------------------------------- the helplines
