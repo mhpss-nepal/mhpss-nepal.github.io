@@ -74,10 +74,10 @@ body.story .gfoot{background:var(--sv-deep);color:#c9d8d6;margin-top:0;border-to
 body.story .gfoot .in{max-width:var(--sv-frame);padding:48px var(--sv-pad) 44px}
 body.story .gfoot a{color:#f3c77a}
 body.story .gfoot h4{color:#fff}
-body.story .gfoot .cols > div:nth-child(2) h4{color:#8fa5a3;font-size:11.5px}
-body.story .gfoot .cols > div:nth-child(2) p{font-size:13px;line-height:1.7}
-body.story .gfoot .cols > div:nth-child(2) a{color:#8fa5a3}
-body.story .gfoot .cols > div:nth-child(2) a:hover{color:#c9d8d6}
+body.story .gfoot .cols > .sv-tools h4{color:#8fa5a3;font-size:11.5px}
+body.story .gfoot .cols > .sv-tools p{font-size:13px;line-height:1.7}
+body.story .gfoot .cols > .sv-tools a{color:#8fa5a3}
+body.story .gfoot .cols > .sv-tools a:hover{color:#c9d8d6}
 
 /* ------------------------------------------------------------ preview bar */
 body.story .sv-pv{background:#fff4d6;border-bottom:1px solid #e8c873;color:#3d2e00}
@@ -290,7 +290,7 @@ body.story .gfoot .fid-t b{font-size:16px}
 body.story .gfoot .fid-t span{font-size:11px;margin-top:1px}
 body.story .gfoot .cols{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:8px 32px;padding:0;margin:0;border:0}
 body.story .gfoot .cols > div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-body.story .gfoot .cols > div:first-child h4{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.story .gfoot .cols > div:first-child:not(.sv-tools) h4{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body.story .gfoot .cols h4{margin:0}
 body.story .gfoot .cols p{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;line-height:1.5}
 body.story .gfoot .cols p br{display:none}
@@ -311,3 +311,8 @@ body.story .gfoot .in > p:first-of-type{grid-column:1/-1;border-top:1px solid rg
 /* the three closing notices as one paragraph (nav.py, STORY_FOOT_KEYS) */
 body.story .gfoot .in > p.sv-notes{grid-column:1/-1;margin:4px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);
   font-size:12.5px;line-height:1.6;color:#a9bcba;align-self:start}
+
+/* footer without the site links (they repeated the band): partner tools and
+   a way back to the top (29 Nov 2026) */
+body.story .gfoot .cols .sv-top{font-size:13px;font-weight:700;color:#f3c77a;text-decoration:none;white-space:nowrap}
+body.story .gfoot .cols .sv-top:hover{text-decoration:underline}

@@ -202,9 +202,20 @@ def foot_block(key):
         one = ('    <p class="sv-notes"><span data-i18n="foot.draft" data-i18n-html></span> '
                '<span data-i18n="foot.updated"></span> <span data-updated data-i18n-skip></span>. '
                '<span data-i18n="foot.privacy"></span> <span data-i18n="foot.visits"></span></p>')
-        start = FOOT.index('    <p><span data-i18n="foot.draft"')
-        end = FOOT.index('  </div>\n</footer>')
-        return FOOT[:start] + one + "\n" + FOOT[end:]
+        # The site links repeated the band at the top, so story pages drop
+        # them (29 Nov 2026): the footer carries only what the header does not
+        # -- the quiet partner tools, a way back to the top, the notices.
+        f = FOOT
+        a = f.index('      <div><h4 data-i18n="foot.site"></h4>')
+        b = f.index('      <div><h4 data-i18n="foot.tools"></h4>')
+        f = f[:a] + f[b:].replace('      <div><h4 data-i18n="foot.tools"></h4>',
+                                  '      <div class="sv-tools"><h4 data-i18n="foot.tools"></h4>', 1)
+        f = f.replace('<a href="hub/" data-i18n="mast.hub"></a></p></div>\n    </div>',
+                      '<a href="hub/" data-i18n="mast.hub"></a></p></div>\n'
+                      '      <a class="sv-top" href="#" data-i18n="story.foot.top"></a>\n    </div>', 1)
+        start = f.index('    <p><span data-i18n="foot.draft"')
+        end = f.index('  </div>\n</footer>')
+        return f[:start] + one + "\n" + f[end:]
     return FOOT
 
 # ------------------------------------------------------------- the helplines
