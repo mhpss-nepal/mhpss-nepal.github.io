@@ -44,6 +44,10 @@ body.story .gov .in{max-width:var(--sv-frame);padding:16px var(--sv-pad) 10px}
 body.story .gov .mid{display:none}
 body.story .gov .id b{color:#fff}
 body.story .gov .id .place{color:#d6e3e1}
+/* The coordination hub and the field forms are for named partners with
+   access, not for the public: they leave the masthead and stay only in the
+   footer's quiet "Working tools" column (29 Nov 2026). */
+body.story .gov .right{display:none}
 body.story .gov .gbtn{border-radius:999px}
 body.story .gov .gbtn.out{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 body.story .gov .gbtn.crimson{background:var(--sv-gold);color:var(--sv-teal);border-color:var(--sv-gold)}
@@ -70,6 +74,10 @@ body.story .gfoot{background:var(--sv-deep);color:#c9d8d6;margin-top:0;border-to
 body.story .gfoot .in{max-width:var(--sv-frame);padding:48px var(--sv-pad) 44px}
 body.story .gfoot a{color:#f3c77a}
 body.story .gfoot h4{color:#fff}
+body.story .gfoot .cols > div:nth-child(2) h4{color:#8fa5a3;font-size:11.5px}
+body.story .gfoot .cols > div:nth-child(2) p{font-size:13px;line-height:1.7}
+body.story .gfoot .cols > div:nth-child(2) a{color:#8fa5a3}
+body.story .gfoot .cols > div:nth-child(2) a:hover{color:#c9d8d6}
 
 /* ------------------------------------------------------------ preview bar */
 body.story .sv-pv{background:#fff4d6;border-bottom:1px solid #e8c873;color:#3d2e00}
@@ -264,4 +272,4 @@ body.story .sv-sand .golinks a{color:var(--sv-teal);font-weight:700}
 /* Contrast (WCAG 2.1, checked 29 Nov 2026):
    #0e3b43 on #fbf7f0 11.4 · #0e3b43 on #e8a33d 5.64 · #8a510b on #fbf7f0 ~5.7
    #3d4a4c on #fbf7f0 8.62 · #5c6769 on #fbf7f0 5.46 · #fff on #0e3b43 12.17
-   #d6e3e1 on #0e3b43 9.24 · #f3c77a on #0e3b43 7.69 · #c9d8d6 on #08262b 10.8 */
+   #d6e3e1 on #0e3b43 9.24 · #f3c77a on #0e3b43 7.69 · #c9d8d6 on #08262b 10.8 · #8fa5a3 on #08262b 6.11 */
