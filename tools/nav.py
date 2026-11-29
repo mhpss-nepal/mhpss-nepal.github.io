@@ -74,7 +74,7 @@ JUMP = {
 
 # Unlisted draft pages (preview/) carry their own key so they get no jump
 # strip, and light the band item of the page they preview.
-BAND_ON = {"preview": "referral"}
+BAND_ON = {"preview": "referral", "homepreview": "home"}
 
 # Every visible string in these blocks is a dictionary key (assets/i18n-strings.js)
 # and the elements are written EMPTY, as on every keyed page: the dictionary is
