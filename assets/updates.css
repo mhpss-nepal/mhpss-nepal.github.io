@@ -157,6 +157,7 @@ body.story .sv-news .head .all{font-weight:700;color:var(--sv-teal);font-size:15
   body.story .up-days{grid-template-columns:1fr 1fr}
   body.story .up-iss{grid-template-columns:1fr 1fr}
   body.story .up-prods{grid-template-columns:1fr 1fr}
+  body.story .up-prods > :nth-child(3):last-child{grid-column:1/-1}
   body.story .up-close{grid-template-columns:1fr}
   body.story .up-issue{grid-template-columns:1fr}
 }
@@ -220,3 +221,8 @@ body.story .up-pager a:hover{border-color:var(--sv-teal)}
   body.story .up-pager a.next{grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){ body.story .up-mini{transition:none} }
+
+/* headings on the Issue pages start flush left and stay ragged: Nepali
+   headings run longer than the English and stretched badly when justified
+   (30 Nov 2026) */
+body.story .up-take h3,body.story .up-issues h3,body.story .up-out h3,body.story .up-close h2,body.story .up-close h3{text-align:left}
