@@ -122,6 +122,9 @@
   var partnerDoc = undefined;
   var providerRows = [];    // normalised, from public_stats/provider_directory
   var providerDoc = undefined, providerErr = "";
+  /* the not-yet-confirmed compilation (assets/referral-partners.js), shown
+     grouped by palika until organisations confirm their own rows */
+  var seedDoc = window.REFERRAL_PARTNERS || null;
 
   function officialEntries() {
     return (F.entries || []).map(function (e) {
@@ -407,6 +410,65 @@
     return li;
   }
 
+  /* one card per palika (or per district when no palika was given), the
+     organisations inside it: a list of 60 organisation rows becomes a list
+     of places, which is what a worker referring someone looks for */
+  function placeKey(e) { return e.pcode || ("D:" + (e.adm2 || "") + ":" + (e.outside || "")); }
+  function partnerPlaces(list) {
+    var keys = [], by = {};
+    list.forEach(function (e) { var k = placeKey(e); if (!by[k]) { by[k] = []; keys.push(k); } by[k].push(e); });
+    var order = DIST.map(function (d) { return d[0]; });
+    keys.sort(function (a, b) {
+      var ea = by[a][0], eb = by[b][0];
+      var da = order.indexOf(ea.adm2), db = order.indexOf(eb.adm2);
+      if (da !== db) return (da < 0 ? 99 : da) - (db < 0 ? 99 : db);
+      if (!ea.pcode !== !eb.pcode) return ea.pcode ? -1 : 1;
+      return palName(ea.pcode || "").localeCompare(palName(eb.pcode || ""));
+    });
+    return keys.map(function (k) { return by[k]; });
+  }
+  function seedGroup(list) {
+    var places = partnerPlaces(list);
+    var g = el("div", "fgroup fseed");
+    g.setAttribute("data-tier", "partner");
+    var h = el("h3", null, t("refdir.find.tier.partnerSeed"));
+    h.appendChild(el("span", "fdemo", t("refdir.find.notConfirmed")));
+    h.appendChild(el("span", "n", String(places.length)));
+    g.appendChild(h);
+    g.appendChild(el("p", "fseed-note", t("refdir.find.partnerSeedNote", { date: when(seedDoc && seedDoc.compiled) })));
+    if (!places.length) { g.appendChild(el("p", "fempty", t("refdir.find.none.partnerSeed"))); return g; }
+    var ul = el("ul", "fcards");
+    places.forEach(function (rows) {
+      var f = rows[0];
+      var li = el("li", "fcard fplace");
+      var hd = el("div", "fc-h");
+      var b = el("b", null, f.pcode ? palName(f.pcode) : t("refdir.find.place.districtPartner", { district: distName(f.adm2) }));
+      if (f.pcode) b.setAttribute("data-i18n-skip", "");
+      hd.appendChild(b);
+      li.appendChild(hd);
+      if (f.pcode) li.appendChild(el("p", "fc-place", distName(f.adm2)));
+      var orgs = el("ul", "forgs");
+      rows.slice().sort(function (a, b) { return (a.name.en || "").localeCompare(b.name.en || ""); }).forEach(function (e) {
+        var oi = el("li");
+        var on = el("b", null, e.name.en || ""); on.setAttribute("data-i18n-skip", "");
+        oi.appendChild(on);
+        var svc = e.services.filter(function (c) { return SVC.indexOf(c) > -1; });
+        if (svc.length) oi.appendChild(chips(svc, C.ACTIVITIES));
+        var who = e.cadres.filter(function (c) { return CADRE.indexOf(c) > -1; });
+        var how = e.modes.filter(function (c) { return MODE.indexOf(c) > -1; });
+        if (who.length || how.length) {
+          oi.appendChild(el("p", "fc-meta", who.map(function (c) { return codeLabel(C.CADRES, c); })
+            .concat(how.map(function (c) { return codeLabel(C.MODALITIES, c); })).join(" · ")));
+        }
+        orgs.appendChild(oi);
+      });
+      li.appendChild(orgs);
+      ul.appendChild(li);
+    });
+    g.appendChild(ul);
+    return g;
+  }
+
   function group(tier, list, emptyNode) {
     var g = el("div", "fgroup");
     g.setAttribute("data-tier", tier);
@@ -463,7 +525,7 @@
     var sum = $("fSum");
     if (sum) {
       /* hospitals and partner organisations are places; a provider is a person */
-      var places = official.length + partner.length;
+      var places = official.length + (window.PUBLIC_STATS ? partner.length : partnerPlaces(partner).length);
       if (!places && !provider.length && !phone.length) {
         sum.textContent = t("refdir.find.sum0");
       } else if (providerRows.length) {
@@ -494,6 +556,8 @@
       var pstate = partnerState();
       res.appendChild(group("partner", partner, el("p", "fempty", partner.length ? "" :
         (pstate || t("refdir.find.none.partner")))));
+      } else if (seedDoc && partnerDoc === seedDoc) {
+        res.appendChild(seedGroup(partner));
       }
       res.appendChild(group("phone", phone, el("p", "fempty", t("refdir.find.none.phone"))));
       var nl = F.not_listed || [];
@@ -679,6 +743,7 @@
     fillAll(); render();
   });
 
+  if (seedDoc && !previewing) { partnerDoc = seedDoc; partnerRows = normalisePartner(seedDoc); }
   readUrl();
   fillAll();
   if (big) big.textContent = t("refdir.find.bigger");
