@@ -67,7 +67,9 @@ for f in have:
         fail.append("%s still carries EXIF data" % f)
 
 PDF = "assets/updates/mhpss-nepal-update-issue-1-december-2026.pdf"
-SHA = "0a58f8a07e7407639ec412d17083037ec0f0baad28aed339a9b06e51f1fab642"
+# 30 Nov 2026: the final file of Issue 1 (sha256 0a58f8a0...) with only its metadata
+# title cleaned of an internal label, as decided by Adib; text and pages unchanged.
+SHA = "852351125e0e65c8652ad77dcf75b121a66129ecc2b5f29ddeb5391b18b1d647"
 if hashlib.sha256(open(os.path.join(ROOT, PDF), "rb").read()).hexdigest() != SHA:
     fail.append("%s is not the final file of Issue 1" % PDF)
 
