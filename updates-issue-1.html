@@ -60,65 +60,33 @@
 
 <main>
 
-  <!-- ============ hero: no photograph with participants' faces until consent
-       is confirmed (30 Nov 2026); the IEC display carries the page ============ -->
+  <!-- ============ hero: the group photo of the participants (cleared for
+       use, 30 Nov 2026); the title runs on two lines ============ -->
   <section class="sv-hero up-hero">
-    <img src="assets/updates/issue-1/iec-display-1400.jpg" srcset="assets/updates/issue-1/iec-display-800.jpg 800w, assets/updates/issue-1/iec-display-1400.jpg 1400w" sizes="100vw" width="1400" height="1050" alt="" data-i18n-alt="u1.alt.hero" fetchpriority="high">
+    <img src="assets/updates/issue-1/group-1400.jpg" srcset="assets/updates/issue-1/group-800.jpg 800w, assets/updates/issue-1/group-1400.jpg 1400w" sizes="100vw" width="1400" height="1050" alt="" data-i18n-alt="u1.alt.hero" fetchpriority="high">
     <div class="sv-wrap">
       <div class="sv-stamp"><span data-i18n="u1.stamp"></span></div>
-      <h1 data-i18n="u1.title"></h1>
+      <h1 data-i18n="u1.title" data-i18n-html></h1>
       <p class="sv-sub" data-i18n="u1.sub"></p>
     </div>
     <span class="sv-cap" data-i18n="u1.cap.hero"></span>
     <svg class="sv-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 C 240 10, 480 10, 720 45 C 960 80, 1200 80, 1440 30 L1440 90 L0 90 Z" fill="#fbf7f0"/></svg>
   </section>
 
-  <!-- ============ key figures ============ -->
-  <section class="up-figs">
-    <div class="sv-wrap">
-      <div class="up-figcard">
-        <div class="up-stats">
-          <div class="sv-stat dark"><b data-i18n="u1.f1.n"></b><span data-i18n="u1.f1.t"></span></div>
-          <div class="sv-stat"><b data-i18n="u1.f2.n"></b><span data-i18n="u1.f2.t"></span></div>
-          <div class="sv-stat"><b data-i18n="u1.f3.n"></b><span data-i18n="u1.f3.t"></span></div>
-          <div class="sv-stat"><b data-i18n="u1.f4.n"></b><span data-i18n="u1.f4.t"></span></div>
-        </div>
-        <div class="up-acts">
-          <a class="sv-btn gold" href="#outcomes" data-i18n="u1.jump"></a>
-          <a class="back" href="updates.html" data-i18n="upd.all"></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <div class="sv-wrap">
 
-    <!-- ============ introduction + how the day ran ============ -->
+    <!-- ============ introduction beside who took part ============ -->
     <section class="up-intro">
       <div class="txt">
         <div class="sv-kick" data-i18n="u1.intro.kicker"></div>
         <p class="sv-lede" data-i18n="u1.intro.p1"></p>
         <p class="sv-lede" data-i18n="u1.intro.p2"></p>
       </div>
-      <div class="day">
-        <div class="sv-kick" data-i18n="u1.day.kicker"></div>
-        <ol class="up-steps">
-          <li><h3 data-i18n="u1.day.1.t"></h3><p data-i18n="u1.day.1.x"></p></li>
-          <li><h3 data-i18n="u1.day.2.t"></h3><p data-i18n="u1.day.2.x"></p></li>
-          <li><h3 data-i18n="u1.day.3.t"></h3><p data-i18n="u1.day.3.x"></p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ participation: the bars are scaled to the largest group
-         (21), so a bar compares groups and is never read as a share of 53 ============ -->
-    <section class="up-part" id="participation">
-      <div class="grid">
-        <div>
-          <div class="sv-kick" data-i18n="u1.part.kicker"></div>
-          <h2 class="sv-h2" data-i18n="u1.part.title"></h2>
-          <p class="note" data-i18n="u1.part.note"></p>
-        </div>
+      <!-- the bars are scaled to the largest group (21), so a bar compares
+           groups and is never read as a share of 53 -->
+      <aside class="up-part" id="participation">
+        <div class="sv-kick" data-i18n="u1.part.kicker"></div>
+        <h2 data-i18n="u1.part.title"></h2>
         <ul class="up-bars">
           <li style="--v:21"><span class="lab" data-i18n="u1.g1.t"></span><span class="bar" aria-hidden="true"><i></i></span><span class="n" data-i18n="u1.g1.n"></span></li>
           <li style="--v:11"><span class="lab" data-i18n="u1.g2.t"></span><span class="bar" aria-hidden="true"><i></i></span><span class="n" data-i18n="u1.g2.n"></span></li>
@@ -126,14 +94,33 @@
           <li style="--v:6"><span class="lab" data-i18n="u1.g4.t"></span><span class="bar" aria-hidden="true"><i></i></span><span class="n" data-i18n="u1.g4.n"></span></li>
           <li style="--v:5"><span class="lab" data-i18n="u1.g5.t"></span><span class="bar" aria-hidden="true"><i></i></span><span class="n" data-i18n="u1.g5.n"></span></li>
           <li style="--v:1"><span class="lab" data-i18n="u1.g6.t"></span><span class="bar" aria-hidden="true"><i></i></span><span class="n" data-i18n="u1.g6.n"></span></li>
-          <li class="total"><span class="lab" data-i18n="u1.gt.t"></span><span class="bar" aria-hidden="true"></span><span class="n" data-i18n="u1.gt.n"></span></li>
         </ul>
-      </div>
+        <p class="note" data-i18n="u1.part.note"></p>
+      </aside>
+    </section>
+
+    <!-- ============ how the day ran: three steps, each with a photograph ============ -->
+    <section class="up-day" id="the-day">
+      <div class="sv-kick" data-i18n="u1.day.kicker"></div>
+      <ol class="up-days">
+        <li>
+          <figure class="sv-ph"><img src="assets/updates/issue-1/plenary-panel-800.jpg" width="800" height="600" loading="lazy" alt="" data-i18n-alt="u1.alt.d1"><figcaption data-i18n="u1.day.1.cap"></figcaption></figure>
+          <span class="num" aria-hidden="true" data-i18n-skip>1</span><h3 data-i18n="u1.day.1.t"></h3><p data-i18n="u1.day.1.x"></p>
+        </li>
+        <li>
+          <figure class="sv-ph"><img src="assets/updates/issue-1/plenary-presentation-800.jpg" width="800" height="600" loading="lazy" alt="" data-i18n-alt="u1.alt.d2"><figcaption data-i18n="u1.day.2.cap"></figcaption></figure>
+          <span class="num" aria-hidden="true" data-i18n-skip>2</span><h3 data-i18n="u1.day.2.t"></h3><p data-i18n="u1.day.2.x"></p>
+        </li>
+        <li>
+          <figure class="sv-ph"><img src="assets/updates/issue-1/iec-table-participants-800.jpg" width="800" height="600" loading="lazy" alt="" data-i18n-alt="u1.alt.d3"><figcaption data-i18n="u1.day.3.cap"></figcaption></figure>
+          <span class="num" aria-hidden="true" data-i18n-skip>3</span><h3 data-i18n="u1.day.3.t"></h3><p data-i18n="u1.day.3.x"></p>
+        </li>
+      </ol>
     </section>
 
   </div>
 
-  <!-- ============ key issues (teal band) ============ -->
+  <!-- ============ key issues (teal band), four across ============ -->
   <section class="sv-band up-issues" id="key-issues">
     <svg class="sv-wave sv-wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0 L1440 0 L1440 30 C 1180 80, 900 80, 720 40 C 520 0, 260 10, 0 50 Z" fill="#fbf7f0"/></svg>
     <div class="sv-wrap">
@@ -156,17 +143,14 @@
 
   <div class="sv-wrap">
 
-    <!-- ============ outcomes for the three draft products ============ -->
+    <!-- ============ outcomes: the three draft products side by side ============ -->
     <section class="up-out" id="outcomes">
       <div class="sv-kick" data-i18n="u1.out.kicker"></div>
       <h2 class="sv-h2" data-i18n="u1.out.title"></h2>
       <div class="up-prods">
 
         <article class="up-prod">
-          <figure class="vis">
-            <img src="assets/updates/issue-1/health-talk-guide-800.jpg" srcset="assets/updates/issue-1/health-talk-guide-800.jpg 800w, assets/updates/issue-1/health-talk-guide-1400.jpg 1400w" sizes="(max-width:1000px) 100vw, 520px" width="800" height="600" loading="lazy" alt="" data-i18n-alt="u1.alt.htg">
-            <figcaption data-i18n="u1.cap.htg"></figcaption>
-          </figure>
+          <figure class="vis"><img src="assets/updates/issue-1/iec-display-800.jpg" width="800" height="600" loading="lazy" alt="" data-i18n-alt="u1.alt.iec"><figcaption data-i18n="u1.cap.iec"></figcaption></figure>
           <div class="txt">
             <span class="lbl" data-i18n="u1.prod.1"></span>
             <h3 data-i18n="u1.iec.t"></h3>
@@ -182,11 +166,8 @@
           </div>
         </article>
 
-        <article class="up-prod flip">
-          <figure class="vis">
-            <img src="assets/updates/issue-1/grief-poster.jpg" width="580" height="760" loading="lazy" alt="" data-i18n-alt="u1.alt.grf" style="object-position:center 30%">
-            <figcaption data-i18n="u1.cap.grf"></figcaption>
-          </figure>
+        <article class="up-prod">
+          <figure class="vis"><img src="assets/updates/issue-1/grief-poster.jpg" width="580" height="760" loading="lazy" alt="" data-i18n-alt="u1.alt.grf" style="object-position:center 25%"><figcaption data-i18n="u1.cap.grf"></figcaption></figure>
           <div class="txt">
             <span class="lbl" data-i18n="u1.prod.2"></span>
             <h3 data-i18n="u1.grf.t"></h3>
@@ -202,13 +183,8 @@
           </div>
         </article>
 
-        <!-- no photograph yet: the plenary photograph waits for consent; the
-             tile has the size of a photograph, so one can replace it later -->
         <article class="up-prod">
-          <div class="vis tile">
-            <span class="ico" data-icon="pin" data-icon-size="40"></span>
-            <a href="referral-directory.html" data-i18n="u1.ref.see"></a>
-          </div>
+          <figure class="vis"><img src="assets/updates/issue-1/plenary-room-800.jpg" width="800" height="600" loading="lazy" alt="" data-i18n-alt="u1.alt.ref"><figcaption data-i18n="u1.cap.ref"></figcaption></figure>
           <div class="txt">
             <span class="lbl" data-i18n="u1.prod.3"></span>
             <h3 data-i18n="u1.ref.t"></h3>
@@ -220,6 +196,7 @@
               <li data-i18n="u1.ref.3"></li>
             </ul>
             <div class="up-next"><h4 data-i18n="u1.out.next"></h4><p data-i18n="u1.ref.next"></p></div>
+            <a class="more" href="referral-directory.html" data-i18n="u1.ref.see"></a>
           </div>
         </article>
 

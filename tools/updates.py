@@ -34,7 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 #   card: the picture on the home card and on the list (src, w, h, alt key, focus)
 ISSUES = [
     dict(n=1, page="updates-issue-1.html", year=2026,
-         card=("assets/updates/issue-1/iec-display-800.jpg", 800, 600, "u1.alt.hero", "center 45%")),
+         card=("assets/updates/issue-1/group-800.jpg", 800, 600, "u1.alt.hero", "center 60%")),
 ]
 
 KEYS = ("tag", "label", "when", "title", "text")

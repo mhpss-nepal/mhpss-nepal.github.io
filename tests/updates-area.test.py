@@ -7,14 +7,15 @@ Locks what the publication brief of 30 Nov 2026 asked for, so a later edit
 cannot quietly undo it:
   - both pages sit on the story layer with the generated chrome, and every
     rule in assets/updates.css is scoped to body.story
-  - only photographs without participants' faces are published here (faces
-    wait for consent); each is under 400 KB and carries no EXIF
-  - the update is read as a web page: no PDF download (Adib, 30 Nov 2026);
+  - only the photographs listed as cleared are published (the group and
+    workshop photos cleared for Issue 1, 30 Nov 2026); each is under 400 KB and
+    carries no EXIF
+  - the update is read as a web page: no PDF download (30 Nov 2026);
     the newest issue is a whole-card link in Latest activities on the home page
   - the public text states no frequency ("weekly", "monthly" ...), no
     internal note codes (FM-/MM-), no personal address, and does not name
     the organisation that verifies directory entries; the contact block
-    is the only place an address appears (Adib's WHO address, 30 Nov 2026)
+    is the only place an address appears (the coordination support's WHO address, 30 Nov 2026)
   - the Referral Directory link is the partner route of the form; the
     workshop entry page closed on 30 Nov 2026 and is never linked
 """
@@ -55,13 +56,16 @@ for sel, body in re.findall(r"([^{}@]+)\{([^{}]*)\}", css):
     if re.search(r"text-align\s*:\s*left", body) and not re.search(r"\bh[1-4]\s*$", sel.strip()):
         fail.append("assets/updates.css sets running text ragged (only titles may be): %s" % sel.strip()[:60])
 
-# photographs: no participants' faces until consent is confirmed (brief §4)
-CLEARED = {"iec-display-1400.jpg", "iec-display-800.jpg", "health-talk-guide-1400.jpg",
-           "health-talk-guide-800.jpg", "grief-poster.jpg"}
+# photographs: only the ones listed here are published. Faces of participants
+# were held until consent was confirmed; on 30 Nov 2026 the group photo and
+# the workshop photos were cleared for the Issue 1 page by the convener.
+# A new photograph is added here deliberately, never by dropping it in.
+CLEARED = {"group-1400.jpg", "group-800.jpg", "plenary-panel-800.jpg", "plenary-presentation-800.jpg",
+           "iec-table-participants-800.jpg", "plenary-room-800.jpg", "iec-display-800.jpg", "grief-poster.jpg"}
 d = os.path.join(ROOT, "assets", "updates", "issue-1")
 have = set(os.listdir(d))
 if have - CLEARED:
-    fail.append("assets/updates/issue-1 holds photos not cleared (faces wait for consent): %s" % sorted(have - CLEARED))
+    fail.append("assets/updates/issue-1 holds photos not listed as cleared: %s" % sorted(have - CLEARED))
 for f in have:
     b = open(os.path.join(d, f), "rb").read()
     if len(b) > 400 * 1024:
@@ -70,7 +74,7 @@ for f in have:
         fail.append("%s still carries EXIF data" % f)
 
 PDF = "assets/updates/mhpss-nepal-update-issue-1-december-2026.pdf"
-# The page IS the newsletter (decided by Adib, 30 Nov 2026): no issue is offered
+# The page IS the newsletter (30 Nov 2026): no issue is offered
 # as a PDF download on the website, and no PDF of an issue sits in the repository.
 for p in PAGES:
     if re.search(r'href="[^"]+\.pdf"', read(p)):
@@ -91,7 +95,7 @@ else:
     if not any(k.startswith("en:u1.") for k in text):
         fail.append("no u1.* strings in the dictionary")
     # The contact block is the one place a person and an address may appear
-    # (decided by Adib, 30 Nov 2026: his WHO address, as in the PDF). Change it
+    # (30 Nov 2026: the WHO address of the coordination support). Change it
     # at handover, when the assignment ends.
     CONTACT = "adib.asrori@who.int"
     for k, v in text.items():
