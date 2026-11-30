@@ -1841,7 +1841,7 @@ window.I18N_STRINGS = {
     "u1.take.3.go": "Go to the IEC materials",
     "u1.ack.t": "Acknowledgements",
     "u1.ack.x": "The workshop conveners thank all participants for their time and feedback, and the partners that presented updates on their work: TPO Nepal, SAMI, KOSHISH, CMC-Nepal, Nepal Red Cross Society, Unity in Health Nepal and CWIN-Nepal. Particular thanks go to NACP for its work on the grief support guide.",
-    "u1.contact": "Questions about this update can be sent through the <a href=\"contact-us.html\">Contact</a> page.",
+    "u1.contact": "Contact: Adib Asrori, MHPSS Inter-Cluster Coordination Support (MHPSS Surge Mechanism, RVO; hosted by WHO Country Office Nepal), <a href=\"mailto:adib.asrori@who.int\">adib.asrori@who.int</a>.",
     "u1.credit": "Photographs: MHPSS Review Workshop, 24 November 2026.",
 
     "hl.1166.kind": "National helpline · toll free",

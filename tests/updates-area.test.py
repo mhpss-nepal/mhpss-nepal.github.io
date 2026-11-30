@@ -12,7 +12,8 @@ cannot quietly undo it:
   - the PDF is the single final file of Issue 1, byte for byte
   - the public text states no frequency ("weekly", "monthly" ...), no
     internal note codes (FM-/MM-), no personal address, and does not name
-    the organisation that verifies directory entries
+    the organisation that verifies directory entries; the contact block
+    is the only place an address appears (Adib's WHO address, 30 Nov 2026)
   - the Referral Directory link is the partner route of the form; the
     workshop entry page closed on 30 Nov 2026 and is never linked
 """
@@ -85,7 +86,15 @@ else:
     text = json.loads(js.stdout)
     if not any(k.startswith("en:u1.") for k in text):
         fail.append("no u1.* strings in the dictionary")
+    # The contact block is the one place a person and an address may appear
+    # (decided by Adib, 30 Nov 2026: his WHO address, as in the PDF). Change it
+    # at handover, when the assignment ends.
+    CONTACT = "adib.asrori@who.int"
     for k, v in text.items():
+        if k.endswith(":u1.contact"):
+            if re.findall(r"[\w.]+@[\w.]+\.\w+", v) not in ([CONTACT], [CONTACT, CONTACT]):
+                fail.append("%s carries an address other than the agreed contact" % k)
+            continue
         for pat, why in ((r"(?i)\b(weekly|monthly|fortnightly|every week|every month)\b", "states a frequency"),
                          (r"\b(FM|MM)-\d", "carries an internal note code"),
                          (r"[\w.]+@[\w.]+\.\w+", "carries an email address"),
