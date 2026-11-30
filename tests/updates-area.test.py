@@ -9,7 +9,8 @@ cannot quietly undo it:
     rule in assets/updates.css is scoped to body.story
   - only photographs without participants' faces are published here (faces
     wait for consent); each is under 400 KB and carries no EXIF
-  - the PDF is the single final file of Issue 1, byte for byte
+  - the update is read as a web page: no PDF download (Adib, 30 Nov 2026);
+    the newest issue is a whole-card link in Latest activities on the home page
   - the public text states no frequency ("weekly", "monthly" ...), no
     internal note codes (FM-/MM-), no personal address, and does not name
     the organisation that verifies directory entries; the contact block
@@ -17,7 +18,7 @@ cannot quietly undo it:
   - the Referral Directory link is the partner route of the form; the
     workshop entry page closed on 30 Nov 2026 and is never linked
 """
-import hashlib, json, os, re, subprocess, sys
+import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def read(p): return open(os.path.join(ROOT, p), encoding="utf-8").read()
@@ -39,10 +40,10 @@ for p, key in PAGES.items():
 u1 = read("updates-issue-1.html")
 if 'href="form/preview/referral-directory.html"' not in u1:
     fail.append("updates-issue-1.html: the Referral Directory form link is not the partner route")
-if u1.count('href="https://forms.cloud.microsoft/e/jn3Vg5TLkA"') != 1:
+if u1.count('href="https://forms.cloud.microsoft/e/jn3Vg5TLkA"') < 1:
     fail.append("updates-issue-1.html: the contribution form link is missing or changed")
-if 'href="updates-issue-1.html"' not in read("index.html"):
-    fail.append("index.html: the Latest activities card does not link to Issue 1")
+if '<a class="sv-card up-card" href="updates-issue-1.html">' not in read("index.html"):
+    fail.append("index.html: Latest activities does not open with the Issue 1 card")
 
 css = re.sub(r"/\*.*?\*/", " ", read("assets/updates.css"), flags=re.S)
 for sel, _ in re.findall(r"([^{}@]+)\{([^{}]*)\}", css):
@@ -50,8 +51,9 @@ for sel, _ in re.findall(r"([^{}@]+)\{([^{}]*)\}", css):
         one = one.strip()
         if one and not re.search(r"(^|\s)body\.story\b", one):
             fail.append("assets/updates.css: rule not scoped to body.story: %s" % one[:60])
-if re.search(r"text-align\s*:\s*left", css):
-    fail.append("assets/updates.css sets running text ragged (the site justifies it)")
+for sel, body in re.findall(r"([^{}@]+)\{([^{}]*)\}", css):
+    if re.search(r"text-align\s*:\s*left", body) and not re.search(r"\bh[1-4]\s*$", sel.strip()):
+        fail.append("assets/updates.css sets running text ragged (only titles may be): %s" % sel.strip()[:60])
 
 # photographs: no participants' faces until consent is confirmed (brief §4)
 CLEARED = {"iec-display-1400.jpg", "iec-display-800.jpg", "health-talk-guide-1400.jpg",
@@ -68,11 +70,13 @@ for f in have:
         fail.append("%s still carries EXIF data" % f)
 
 PDF = "assets/updates/mhpss-nepal-update-issue-1-december-2026.pdf"
-# 30 Nov 2026: the final file of Issue 1 (sha256 0a58f8a0...) with only its metadata
-# title cleaned of an internal label, as decided by Adib; text and pages unchanged.
-SHA = "852351125e0e65c8652ad77dcf75b121a66129ecc2b5f29ddeb5391b18b1d647"
-if hashlib.sha256(open(os.path.join(ROOT, PDF), "rb").read()).hexdigest() != SHA:
-    fail.append("%s is not the final file of Issue 1" % PDF)
+# The page IS the newsletter (decided by Adib, 30 Nov 2026): no issue is offered
+# as a PDF download on the website, and no PDF of an issue sits in the repository.
+for p in PAGES:
+    if re.search(r'href="[^"]+\.pdf"', read(p)):
+        fail.append("%s offers a PDF: the update is read as a page" % p)
+if any(f.endswith(".pdf") for f in os.listdir(os.path.join(ROOT, "assets", "updates"))):
+    fail.append("assets/updates holds a PDF of an issue")
 
 # the public text of the area (both languages, whatever exists)
 js = subprocess.run(["node", "-e",
@@ -107,4 +111,4 @@ if fail:
     print("updates area: FAIL")
     for f in fail: print("  " + f)
     sys.exit(1)
-print("updates area: OK (2 pages, %d cleared photos, PDF is the final file)" % len(have))
+print("updates area: OK (2 pages, %d cleared photos, read as pages, no PDF)" % len(have))

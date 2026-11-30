@@ -1724,7 +1724,9 @@ window.I18N_STRINGS = {
 
     /* ==== Updates area (30 Nov 2026): the list page and MHPSS Nepal Update, Issue 1.
        English from the final PDF of Issue 1; Nepali follows once the English is approved. ==== */
-    "story.n1.go": "Read the update: key outcomes and next steps",
+    "story.u1.tag": "MHPSS Nepal Update",
+    "story.u1.when": "Issue 1 · December 2026",
+    "story.u1.go": "Read more",
     "story.n.all": "All updates",
     "upd.eyebrow": "MHPSS Nepal Update",
     "upd.h1": "Updates",
@@ -1735,7 +1737,6 @@ window.I18N_STRINGS = {
     "upd.i1.title": "MHPSS Review Workshop: key outcomes and next steps",
     "upd.i1.text": "The workshop of 24 November 2026 reviewed the MHPSS response in the districts affected by the Rasuwa–Bhotekoshi floods and consulted partners on three draft products developed with them.",
     "upd.i1.go": "Read the update",
-    "upd.i1.pdf": "PDF, 3 pages",
     "upd.share.title": "Share an update",
     "upd.share.text": "Organisations with an update they would like to share (news of their services, upcoming trainings, resources or lessons learned) can send it through the registration and contribution form. It may be passed on to members through the update or made available on the website once reviewed.",
     "upd.share.go": "Open the form",
@@ -1744,8 +1745,10 @@ window.I18N_STRINGS = {
     "u1.sub": "Rasuwa–Bhotekoshi flood response · 24 November 2026 · Hotel Himalaya, Lalitpur",
     "u1.cap.hero": "Draft IEC materials on display at the workshop",
     "u1.alt.hero": "Draft posters on easels and leaflets and flip charts on a table at the workshop",
-    "u1.dl": "Download Issue 1 (PDF, 3 pages)",
     "u1.back": "All updates",
+    "u1.jump": "Go to the outcomes",
+    "u1.more.t": "MHPSS Nepal Update",
+    "u1.more.x": "Every issue is listed on the Updates page as it is published.",
     "u1.f1.n": "53",
     "u1.f1.t": "participants, from six stakeholder groups",
     "u1.f2.n": "7",
