@@ -1,0 +1,228 @@
+/* =====================================================================
+   MHPSS Nepal -- the Updates area (30 Nov 2026)
+   ---------------------------------------------------------------------
+   Loaded after story.css on updates.html and on each story page
+   (updates-issue-1.html first). Every rule is scoped to body.story and to
+   the up-* blocks, so no other page changes.
+
+   Text setting is the site's rule: running text justified, hyphens:none,
+   no measure on paragraphs; only titles are held short. Colours are the
+   story palette from story.css (contrast pairs listed there); the one new
+   pair is noted at the end of this file.
+
+   30 Nov 2026: the story page opens on the group photo, with the
+   title on two lines and no figure cards; the day, the key issues and the
+   three products sit side by side, so the page stays short.
+   ===================================================================== */
+
+/* ------------------------------------------------------------ story hero */
+/* the group photo carries the page: a tall hero, title on two lines
+   ("MHPSS Review Workshop:" / "key outcomes and next steps"), no cards
+   over it (30 Nov 2026). The title sits at the top, in the empty space
+   above the participants, so every face stays clear; the hero grows with
+   the width (56vw) to keep the whole group in view. On phones the photo
+   comes first and the title follows on the deep band. */
+body.story .up-hero{min-height:clamp(560px,56vw,960px);align-items:flex-start}
+body.story .up-hero > img{object-position:center 52%}
+body.story .up-hero::before{background:linear-gradient(180deg,rgba(8,38,43,.78) 0%,rgba(8,38,43,.50) 30%,rgba(8,38,43,0) 50%,rgba(8,38,43,0) 82%,rgba(8,38,43,.35) 100%)}
+body.story .up-hero .sv-wrap{padding-top:40px;padding-bottom:0}
+body.story .up-hero h1{max-width:none;font-size:clamp(32px,4.6vw,62px);text-shadow:0 2px 18px rgba(8,38,43,.55)}
+body.story .up-hero .sv-sub{text-shadow:0 1px 10px rgba(8,38,43,.6)}
+body.story .up-hero h1 .l1,body.story .up-hero h1 .l2{display:block}
+body.story .up-hero .sv-cap{bottom:96px}
+
+/* ------------------------------------------- introduction + who took part */
+body.story .up-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;padding:64px 0 16px;align-items:start}
+body.story .up-intro .sv-lede + .sv-lede{margin-top:14px}
+body.story .up-part{background:#fff;border:1px solid var(--sv-line);border-radius:var(--sv-r);padding:24px 26px}
+body.story .up-part h2{margin:8px 0 18px;font-size:21px;line-height:1.25;font-weight:800;color:var(--sv-teal);text-align:left}
+body.story .up-bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+body.story .up-bars li{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;grid-template-areas:"lab n" "bar n";gap:4px 12px;align-items:center}
+body.story .up-bars .lab{grid-area:lab;font-size:14px;line-height:1.3;color:var(--sv-ink);font-weight:600}
+body.story .up-bars .bar{grid-area:bar;height:12px;background:var(--sv-sand);border-radius:999px;overflow:hidden}
+body.story .up-bars .bar i{display:block;height:100%;width:calc(var(--v) / 21 * 100%);min-width:8px;background:var(--sv-teal);border-radius:999px}
+body.story .up-bars li:first-child .bar i{background:var(--sv-gold)}
+body.story .up-bars .n{grid-area:n;font-size:21px;font-weight:800;color:var(--sv-teal);text-align:right;font-variant-numeric:tabular-nums}
+body.story .up-part .note{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--sv-mute)}
+
+/* ------------------------------------------------- how the day ran */
+body.story .up-day{padding:40px 0 72px}
+body.story .up-days{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body.story .up-days li{position:relative}
+body.story .up-days .sv-ph{margin:0;height:220px}
+body.story .up-days figcaption{position:absolute;left:12px;top:12px;right:12px;font-size:12.5px;font-style:italic;line-height:1.3;color:#fff;background:rgba(8,38,43,.72);padding:5px 10px;border-radius:12px}
+body.story .up-days .num{position:absolute;left:16px;top:196px;width:46px;height:46px;border-radius:50%;background:var(--sv-gold);color:var(--sv-teal);
+  font-weight:800;font-size:20px;display:grid;place-items:center;border:4px solid var(--sv-cream);z-index:2}
+body.story .up-days h3{margin:30px 0 0;font-size:19px;line-height:1.3;font-weight:800;color:var(--sv-teal);text-align:left}
+body.story .up-days p{margin:6px 0 0;font-size:15.5px;line-height:1.6;color:var(--sv-body)}
+
+/* ------------------------------------------------- key issues (teal band) */
+body.story .up-issues{padding:104px 0 80px}
+body.story .up-issues .sv-h2{max-width:none}
+body.story .up-issues .sv-lede{margin-top:14px}
+body.story .up-iss{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.story .up-iss li{background:#1f4950;border:1px solid #3a5f65;border-radius:22px;padding:20px 20px 22px}
+body.story .up-iss .num{display:block;font-size:38px;line-height:1;font-weight:800;color:var(--sv-gold)}
+body.story .up-iss h3{margin:10px 0 0;font-size:18px;line-height:1.25;font-weight:800;color:#fff;text-align:left}
+body.story .up-iss p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#d6e3e1}
+body.story .up-acc{margin-top:18px;border:2px solid var(--sv-gold);border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
+body.story .up-acc .ico{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:var(--sv-gold);color:var(--sv-teal);display:grid;place-items:center}
+body.story .up-acc h3{margin:2px 0 0;font-size:18px;font-weight:800;color:#f3c77a;text-align:left}
+body.story .up-acc p{margin:0;font-size:15.5px;line-height:1.6;color:#e6efee}
+
+/* --------------------------------------------------------------- outcomes */
+/* the three draft products side by side, each a card with its photograph */
+body.story .up-out{padding:72px 0 16px}
+body.story .up-out .sv-h2{max-width:none}
+body.story .up-prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;align-items:stretch}
+body.story .up-prod{display:flex;flex-direction:column;background:#fff;border:1px solid var(--sv-line);border-radius:var(--sv-r);overflow:hidden}
+body.story .up-prod .vis{position:relative;height:210px;background:var(--sv-sand);margin:0}
+body.story .up-prod .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.story .up-prod .vis figcaption{position:absolute;left:12px;right:12px;bottom:12px;font-size:12.5px;font-style:italic;line-height:1.3;
+  color:#fff;background:rgba(8,38,43,.78);padding:5px 10px;border-radius:12px}
+body.story .up-prod .txt{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+body.story .up-prod .lbl{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--sv-sand);color:var(--sv-kick);padding:4px 12px;border-radius:999px}
+body.story .up-prod h3{margin:10px 0 0;font-size:22px;line-height:1.15;font-weight:800;color:var(--sv-teal);text-align:left}
+body.story .up-prod .sub{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--sv-mute)}
+body.story .up-prod h4{margin:16px 0 0;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sv-kick)}
+body.story .up-prod ul{margin:6px 0 0;padding:0;list-style:none}
+body.story .up-prod ul li{position:relative;padding:4px 0 4px 20px;font-size:14.5px;line-height:1.5;color:var(--sv-body)}
+body.story .up-prod ul li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--sv-gold)}
+body.story .up-prod ul{margin-bottom:16px}
+body.story .up-next{margin-top:auto;background:var(--sv-cream);border-left:5px solid var(--sv-teal);border-radius:0 16px 16px 0;padding:12px 16px 14px}
+body.story .up-next h4{margin:0;color:var(--sv-teal)}
+body.story .up-next p{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--sv-ink)}
+body.story .up-prod .more{margin-top:14px;font-weight:700;color:var(--sv-teal)}
+body.story .up-note{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--sv-sand);border-radius:20px;padding:16px 20px}
+body.story .up-note .ico{color:var(--sv-kick);margin-top:2px}
+body.story .up-note p{margin:0;font-size:15px;line-height:1.6;color:var(--sv-ink)}
+
+/* ------------------------------------------------------------ take part */
+body.story .up-take{padding:72px 0 40px}
+body.story .up-take .sv-doors{padding:28px 0 0}
+body.story .up-take .sv-door{cursor:default}
+body.story .up-take .sv-door:hover{transform:none;box-shadow:none}
+body.story .up-take .sv-door .num{font-size:15px;font-weight:800;color:var(--sv-kick)}
+body.story .up-take .sv-door .sv-btn{margin-top:auto;align-self:flex-start;font-size:15px;padding:10px 18px}
+body.story .up-take .sv-door .hint{font-size:14px;color:var(--sv-mute)}
+
+/* ---------------------------------------------- acknowledgements + close */
+body.story .up-close{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center}
+body.story .up-close h2{margin:0;font-size:24px;font-weight:800;color:var(--sv-teal)}
+body.story .up-close p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--sv-body)}
+body.story .up-close p.credit{font-size:13.5px;font-style:italic;color:var(--sv-mute)}
+body.story .up-close .dl{background:var(--sv-teal);border-radius:24px;padding:26px;color:#fff;display:grid;gap:12px;justify-items:start}
+body.story .up-close .dl b{font-size:19px;line-height:1.3}
+body.story .up-close .dl > span{color:#d6e3e1;font-size:14.5px}
+body.story .up-close .dl .sv-btn{margin-top:4px}
+body.story .up-close a{color:var(--sv-teal);font-weight:700}
+body.story .up-close .dl a.sv-btn{color:var(--sv-teal)}
+body.story .up-close .dl a.back{color:#f3c77a}
+
+/* ------------------------------------------------------- the list page */
+body.story .up-list{padding:12px 0 40px}
+body.story .up-issue{display:grid;grid-template-columns:5fr 7fr;background:#fff;border:1px solid var(--sv-line);border-radius:var(--sv-r);overflow:hidden;margin-top:22px}
+body.story .up-issue .sv-ph{border-radius:0;min-height:300px}
+body.story .up-issue .sv-ph img{position:absolute;inset:0}
+body.story .up-issue .tag{position:absolute;left:16px;top:16px;font-size:12.5px;font-weight:700;background:var(--sv-gold);color:var(--sv-teal);padding:4px 12px;border-radius:999px}
+body.story .up-issue .body{padding:30px 32px}
+body.story .up-issue .when{font-size:14.5px;color:var(--sv-mute)}
+body.story .up-issue h2{margin:8px 0 0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:800;color:var(--sv-teal);max-width:24ch}
+body.story .up-issue h2 a{color:inherit;text-decoration:none}
+body.story .up-issue h2 a:hover{text-decoration:underline}
+body.story .up-issue p{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--sv-body)}
+body.story .up-issue .up-acts{margin-top:22px}
+body.story .up-issue .up-acts a.pdf{font-size:15px;font-weight:700;color:var(--sv-teal)}
+body.story .up-share{margin:36px 0 88px}
+body.story .up-share h2{margin:0;font-size:22px;font-weight:800;color:var(--sv-teal)}
+body.story .up-share p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--sv-body)}
+body.story .up-share .sv-btn{margin-top:18px}
+
+/* the home page card for the newest update: the whole card is the link */
+body.story a.sv-card.up-card{text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+body.story a.sv-card.up-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,38,43,.10)}
+body.story a.sv-card.up-card:focus-visible{outline:3px solid var(--sv-gold);outline-offset:3px}
+body.story a.sv-card.up-card .body{display:flex;flex-direction:column;flex:1}
+body.story a.sv-card.up-card .sv-btn{align-self:flex-start;margin-top:auto;font-size:15px;padding:10px 20px}
+body.story a.sv-card.up-card p{margin-bottom:18px}
+/* a title is set, not run: no stretched word gaps in a two-line card title */
+body.story a.sv-card.up-card h3{text-align:left}
+@media (prefers-reduced-motion:reduce){ body.story a.sv-card.up-card{transition:none} }
+body.story .sv-news .head .all{font-weight:700;color:var(--sv-teal);font-size:15.5px}
+
+/* ------------------------------------------------------------- tablet */
+@media (max-width:1000px){
+  body.story .up-intro{grid-template-columns:1fr;gap:28px;padding-top:52px}
+  body.story .up-days{grid-template-columns:1fr 1fr}
+  body.story .up-iss{grid-template-columns:1fr 1fr}
+  body.story .up-prods{grid-template-columns:1fr 1fr}
+  body.story .up-prods > :nth-child(3):last-child{grid-column:1/-1}
+  body.story .up-close{grid-template-columns:1fr}
+  body.story .up-issue{grid-template-columns:1fr}
+}
+
+/* -------------------------------------------------------------- phone */
+@media (max-width:640px){
+  /* phone: the whole photo first, the title below it on the deep band,
+     so no face sits under the text */
+  body.story .up-hero{display:block;min-height:0}
+  body.story .up-hero > img{position:relative;inset:auto;height:auto;aspect-ratio:4/3}
+  body.story .up-hero::before{display:none}
+  body.story .up-hero .sv-wrap{padding-top:22px;padding-bottom:104px}
+  body.story .up-hero h1 .l1,body.story .up-hero h1 .l2{display:inline}
+  body.story .up-hero .sv-sub span{display:block}
+  body.story .up-hero .sv-sub .dot{display:none}
+  body.story .up-hero .sv-cap{top:calc(75vw - 40px);bottom:auto;left:auto;right:12px}
+  body.story .up-intro{padding-top:40px}
+  body.story .up-part{padding:20px}
+  body.story .up-day{padding:32px 0 56px}
+  body.story .up-days{grid-template-columns:1fr;gap:28px}
+  body.story .up-days .sv-ph{height:200px}
+  body.story .up-days .num{top:176px}
+  body.story .up-issues{padding:84px 0 60px}
+  body.story .up-iss{grid-template-columns:1fr}
+  body.story .up-acc{grid-template-columns:1fr}
+  body.story .up-acc .ico{grid-row:auto}
+  body.story .up-out{padding-top:56px}
+  body.story .up-prods{grid-template-columns:1fr}
+  body.story .up-take{padding-top:56px}
+  body.story .up-issue .sv-ph{min-height:220px}
+  body.story .up-issue .body{padding:22px 20px}
+}
+
+/* New pair (checked 30 Nov 2026): #e8a33d on #1f4950 = 4.6:1, used only for
+   the 38-44 px issue numbers (large text, AA needs 3:1). */
+
+/* ------------------------------------------------ many issues (30 Nov 2026)
+   tools/updates.py writes the list: the newest issue large (.up-issue), then
+   every earlier issue as a small card in a grid, under a year heading, and a
+   previous/next pager on each issue page. */
+body.story .up-older{margin:44px 0 0;font-size:24px;font-weight:800;color:var(--sv-teal)}
+body.story .up-year{margin:18px 0 0;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--sv-kick)}
+body.story .up-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:12px}
+body.story .up-mini{display:flex;flex-direction:column;background:#fff;border:1px solid var(--sv-line);border-radius:22px;overflow:hidden;
+  text-decoration:none;color:var(--sv-ink);transition:transform .15s ease,box-shadow .15s ease}
+body.story .up-mini:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,38,43,.10)}
+body.story .up-mini:focus-visible{outline:3px solid var(--sv-gold);outline-offset:3px}
+body.story .up-mini .sv-ph{display:block;height:160px;border-radius:0}
+body.story .up-mini .when{display:block;padding:16px 18px 0;font-size:13.5px;color:var(--sv-mute)}
+body.story .up-mini .ttl{display:block;padding:4px 18px 20px;font-size:17.5px;line-height:1.25;font-weight:800;color:var(--sv-teal)}
+body.story .up-pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 40px}
+body.story .up-pager a{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--sv-line);border-radius:20px;padding:16px 20px;text-decoration:none}
+body.story .up-pager a span{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sv-kick)}
+body.story .up-pager a b{font-size:17px;line-height:1.25;color:var(--sv-teal)}
+body.story .up-pager a.next{grid-column:2;text-align:right}
+body.story .up-pager a:hover{border-color:var(--sv-teal)}
+@media (max-width:1000px){ body.story .up-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){
+  body.story .up-grid{grid-template-columns:1fr}
+  body.story .up-pager{grid-template-columns:1fr}
+  body.story .up-pager a.next{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){ body.story .up-mini{transition:none} }
+
+/* headings on the Issue pages start flush left and stay ragged: Nepali
+   headings run longer than the English and stretched badly when justified
+   (30 Nov 2026) */
+body.story .up-take h3,body.story .up-issues h3,body.story .up-out h3,body.story .up-close h2,body.story .up-close h3{text-align:left}
