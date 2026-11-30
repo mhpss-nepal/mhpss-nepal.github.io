@@ -18,12 +18,16 @@
 /* ------------------------------------------------------------ story hero */
 /* the group photo carries the page: a tall hero, title on two lines
    ("MHPSS Review Workshop:" / "key outcomes and next steps"), no cards
-   over it (30 Nov 2026) */
-body.story .up-hero{min-height:clamp(480px,74vh,760px)}
-body.story .up-hero > img{object-position:center 58%}
-body.story .up-hero::before{background:linear-gradient(180deg,rgba(8,38,43,.10) 0%,rgba(8,38,43,.20) 45%,rgba(8,38,43,.82) 100%)}
-body.story .up-hero .sv-wrap{padding-bottom:120px}
-body.story .up-hero h1{max-width:none;font-size:clamp(32px,4.6vw,62px)}
+   over it (30 Nov 2026). The title sits at the top, in the empty space
+   above the participants, so every face stays clear; the hero grows with
+   the width (56vw) to keep the whole group in view. On phones the photo
+   comes first and the title follows on the deep band. */
+body.story .up-hero{min-height:clamp(560px,56vw,960px);align-items:flex-start}
+body.story .up-hero > img{object-position:center 52%}
+body.story .up-hero::before{background:linear-gradient(180deg,rgba(8,38,43,.78) 0%,rgba(8,38,43,.50) 30%,rgba(8,38,43,0) 50%,rgba(8,38,43,0) 82%,rgba(8,38,43,.35) 100%)}
+body.story .up-hero .sv-wrap{padding-top:40px;padding-bottom:0}
+body.story .up-hero h1{max-width:none;font-size:clamp(32px,4.6vw,62px);text-shadow:0 2px 18px rgba(8,38,43,.55)}
+body.story .up-hero .sv-sub{text-shadow:0 1px 10px rgba(8,38,43,.6)}
 body.story .up-hero h1 .l1,body.story .up-hero h1 .l2{display:block}
 body.story .up-hero .sv-cap{bottom:96px}
 
@@ -159,11 +163,16 @@ body.story .sv-news .head .all{font-weight:700;color:var(--sv-teal);font-size:15
 
 /* -------------------------------------------------------------- phone */
 @media (max-width:640px){
-  body.story .up-hero{min-height:520px}
-  body.story .up-hero > img{object-position:center 78%}
-  body.story .up-hero .sv-wrap{padding-bottom:96px}
+  /* phone: the whole photo first, the title below it on the deep band,
+     so no face sits under the text */
+  body.story .up-hero{display:block;min-height:0}
+  body.story .up-hero > img{position:relative;inset:auto;height:auto;aspect-ratio:4/3}
+  body.story .up-hero::before{display:none}
+  body.story .up-hero .sv-wrap{padding-top:22px;padding-bottom:104px}
   body.story .up-hero h1 .l1,body.story .up-hero h1 .l2{display:inline}
-  body.story .up-hero .sv-cap{bottom:70px;left:var(--sv-pad);right:auto}
+  body.story .up-hero .sv-sub span{display:block}
+  body.story .up-hero .sv-sub .dot{display:none}
+  body.story .up-hero .sv-cap{top:calc(75vw - 40px);bottom:auto;left:auto;right:12px}
   body.story .up-intro{padding-top:40px}
   body.story .up-part{padding:20px}
   body.story .up-day{padding:32px 0 56px}

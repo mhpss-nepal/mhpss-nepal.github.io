@@ -1755,7 +1755,7 @@ window.I18N_STRINGS = {
     "u1.alt.ref": "Participants at round tables facing the panel at the front of the hall",
     "u1.stamp": "MHPSS Nepal Update · Issue 1 · December 2026",
     "u1.title": "<span class=\"l1\">MHPSS Review Workshop:</span> <span class=\"l2\">key outcomes and next steps</span>",
-    "u1.sub": "Rasuwa–Bhotekoshi flood response · 24 November 2026 · Hotel Himalaya, Lalitpur",
+    "u1.sub": "<span>Rasuwa–Bhotekoshi flood response</span><span class=\"dot\"> · </span><span>24 November 2026</span><span class=\"dot\"> · </span><span>Hotel Himalaya, Lalitpur</span>",
     "u1.cap.hero": "Participants of the MHPSS Review Workshop, 24 November 2026",
     "u1.alt.hero": "Group photo of the workshop participants in the meeting hall",
     "upd.all": "All updates",
