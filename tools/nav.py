@@ -46,6 +46,10 @@ NAV = [
     ("iec",       "IEC",                "IEC सामग्री",        "iec.html"),
     ("referral",  "Referral Directory", "रेफरल निर्देशिका",   "referral-directory.html"),
     ("resources", "Resources",          "स्रोत सामग्री",       "resources.html"),
+    # 30 Nov 2026: the Updates area (a list page plus one page per story),
+    # agreed in the redesign of 29 Nov; its first story is MHPSS Nepal Update,
+    # Issue 1. Placed alphabetically among the information links.
+    ("updates",   "Updates",            "अपडेट",              "updates.html"),
     ("videos",    "Videos",             "भिडियो",             "videos.html"),
     # Dedicated action after the alphabetic information links; labels unchanged.
     ("learning",  "Learning",           "सिकाइ",              "learn/"),
@@ -76,7 +80,9 @@ JUMP = {}
 
 # Unlisted draft pages (preview/) carry their own key so they get no jump
 # strip, and light the band item of the page they preview.
-BAND_ON = {"preview": "referral"}
+BAND_ON = {"preview": "referral",
+           # each story page lights the Updates item of the list it belongs to
+           "update1": "updates"}
 
 # Every visible string in these blocks is a dictionary key (assets/i18n-strings.js)
 # and the elements are written EMPTY, as on every keyed page: the dictionary is
@@ -198,7 +204,7 @@ FOOT = '''<footer class="gfoot">
 # three closing notices -- who and when, what the site holds, how visits are
 # counted -- into ONE paragraph, so the footer stays short (29 Nov 2026). Same
 # keys, same order; only the wrapping changes. Every other page keeps FOOT.
-STORY_FOOT_KEYS = {"home", "contact", "flood", "iec", "referral", "resources", "videos"}
+STORY_FOOT_KEYS = {"home", "contact", "flood", "iec", "referral", "resources", "updates", "update1", "videos"}
 
 def foot_block(key):
     if key in STORY_FOOT_KEYS:
