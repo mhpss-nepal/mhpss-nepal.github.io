@@ -84,6 +84,7 @@ Each of these has been made to fail on purpose.
 | Check | Refuses |
 |---|---|
 | `python3 tools/nav.py check` | a page whose navigation, footer or helplines block differs from what the generator writes |
+| `python3 tools/updates.py check` | an issue of MHPSS Nepal Update missing from the home card, the Updates list or a pager, or an issue whose page, photo or text is missing (how to add an issue: `assets/updates/README.md`) |
 | `python3 tools/map-build.py check` | a map or list that does not draw exactly the declared palikas; a hospital listing whose tag has no quotation, a quotation or number with no source, a place the map does not draw, or anything that reads as a person's name |
 | `python3 tools/i18n-check.py` | English on a keyed page with no key, or a key with no Nepali on an enforced page |
 | `python3 tools/text-setting-check.py` | running text that is not justified, or that is hyphenated |

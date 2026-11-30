@@ -208,3 +208,31 @@ body.story .sv-news .head .all{font-weight:700;color:var(--sv-teal);font-size:15
 
 /* New pair (checked 30 Nov 2026): #e8a33d on #1f4950 = 4.6:1, used only for
    the 38-44 px issue numbers (large text, AA needs 3:1). */
+
+/* ------------------------------------------------ many issues (30 Nov 2026)
+   tools/updates.py writes the list: the newest issue large (.up-issue), then
+   every earlier issue as a small card in a grid, under a year heading, and a
+   previous/next pager on each issue page. */
+body.story .up-older{margin:44px 0 0;font-size:24px;font-weight:800;color:var(--sv-teal)}
+body.story .up-year{margin:18px 0 0;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--sv-kick)}
+body.story .up-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:12px}
+body.story .up-mini{display:flex;flex-direction:column;background:#fff;border:1px solid var(--sv-line);border-radius:22px;overflow:hidden;
+  text-decoration:none;color:var(--sv-ink);transition:transform .15s ease,box-shadow .15s ease}
+body.story .up-mini:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,38,43,.10)}
+body.story .up-mini:focus-visible{outline:3px solid var(--sv-gold);outline-offset:3px}
+body.story .up-mini .sv-ph{display:block;height:160px;border-radius:0}
+body.story .up-mini .when{display:block;padding:16px 18px 0;font-size:13.5px;color:var(--sv-mute)}
+body.story .up-mini .ttl{display:block;padding:4px 18px 20px;font-size:17.5px;line-height:1.25;font-weight:800;color:var(--sv-teal)}
+body.story .up-pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 40px}
+body.story .up-pager a{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--sv-line);border-radius:20px;padding:16px 20px;text-decoration:none}
+body.story .up-pager a span{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sv-kick)}
+body.story .up-pager a b{font-size:17px;line-height:1.25;color:var(--sv-teal)}
+body.story .up-pager a.next{grid-column:2;text-align:right}
+body.story .up-pager a:hover{border-color:var(--sv-teal)}
+@media (max-width:1000px){ body.story .up-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){
+  body.story .up-grid{grid-template-columns:1fr}
+  body.story .up-pager{grid-template-columns:1fr}
+  body.story .up-pager a.next{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){ body.story .up-mini{transition:none} }

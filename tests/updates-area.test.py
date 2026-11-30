@@ -107,6 +107,12 @@ else:
             if re.search(pat, v):
                 fail.append("%s %s" % (k, why))
 
+# the issues are listed once, in tools/updates.py, and generated everywhere
+upd = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "updates.py"), "check"],
+                     cwd=ROOT, capture_output=True, text=True)
+if upd.returncode != 0:
+    fail.append("tools/updates.py check fails:\n" + upd.stdout[-600:])
+
 if fail:
     print("updates area: FAIL")
     for f in fail: print("  " + f)
