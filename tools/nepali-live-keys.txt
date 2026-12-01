@@ -527,3 +527,8 @@ u1.ack.t
 u1.ack.x
 u1.contact
 u1.credit
+home.hero.title
+home.hero.sub
+home.cur.kicker
+flood.what.src
+home.stamp
