@@ -530,6 +530,14 @@ body{background:#fff}
 .fcard .fc-h b{display:block;font-size:17px;line-height:1.3;color:var(--hc-ink)}
 .fcard .fc-h .np{display:block;font-size:14.5px;color:var(--hc-mute)}
 .fcard .fc-place{margin:4px 0 8px;font-size:14px;color:var(--hc-mute)}
+.fschool-pl summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--hc-ink);list-style-position:inside}
+.fschool-pl summary .n{margin-left:auto;font-size:13px;font-weight:700;background:var(--grey-1);border-radius:10px;padding:1px 8px}
+.fschools{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.fschools li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;font-size:14.5px;padding:3px 0;border-top:1px solid var(--grey-2)}
+.fschools li:first-child{border-top:0}
+.fschools .fc-map{margin:0}
+.fgroup[data-tier=school]>.fc-meta,.fgroup[data-tier=school]>.fc-src{margin:2px 0 8px}
+.lm-pop .lm-prov{font-size:12.5px;color:var(--hc-mute);font-style:italic}
 .fchips{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:5px}
 .fchips li{font-size:13.5px;line-height:1.35;padding:2px 9px;border-radius:11px;background:var(--wh-t);
   color:var(--wh-dd);border:1px solid var(--wh-b)}
@@ -625,8 +633,9 @@ html[lang="ne"] .hlc .np{display:none}
 .fcard.flash{box-shadow:0 0 0 3px var(--wh)}
 .mapkey i.pin{width:12px;height:16px;border:0;border-radius:6px 6px 6px 0;transform:rotate(-45deg);background:var(--wh-dd)}
 .mapkey .keykinds{display:contents}
-.mapkey .keykinds span{display:inline-flex;align-items:center;gap:6px}
-.mapkey .keykinds svg{flex:0 0 auto}
+.mapkey .keykinds span{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.mapkey .keykinds em{white-space:normal;min-width:0}
+.mapkey .keykinds svg{flex:0 0 16px;width:16px;height:16px}
 @media (max-width:640px){ .lm-pin svg{transform:scale(.8);transform-origin:50% 100%} }
 /* the providers tier: a person's qualification and organisation under the name */
 .fcard .fc-qual{margin:3px 0 0;font-size:15px;font-weight:600;color:var(--hc-ink)}
@@ -802,3 +811,4 @@ html[lang="ne"] .hlc .np{display:none}
 .fplace .forgs>li>b{display:block;font-size:15px;line-height:1.35;color:var(--hc-ink);margin:0 0 4px}
 .fplace .forgs .fchips{margin:0 0 4px}
 .fplace .forgs .fc-meta{margin:0;text-align:left;hyphens:none;font-size:13.5px;color:var(--hc-mute)}
+.fgroup[data-tier=school] .fcards{align-items:start}
