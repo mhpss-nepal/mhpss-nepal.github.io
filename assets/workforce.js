@@ -6,9 +6,10 @@
 window.WORKFORCE = {
  "schema": 1,
  "exported": "2026-09-14",
- "built": "2026-09-17",
+ "exported_cmc": "2026-11-19",
+ "built": "2026-12-01",
  "floor": 3,
- "people": 221,
+ "people": 278,
  "cadre_order": [
   "PSYT",
   "CPSY",
@@ -21,57 +22,57 @@ window.WORKFORCE = {
   "NS"
  ],
  "cadres": {
-  "PSYT": 11,
-  "CPSY": 8,
-  "PSY": 20,
+  "PSYT": 12,
+  "CPSY": 10,
+  "PSY": 24,
   "PNUR": "lt3",
-  "PSC": 125,
-  "CPSW": "lt3",
-  "VOL": 41,
-  "OTH": 9,
-  "NS": 3
+  "PSC": 134,
+  "CPSW": 37,
+  "VOL": 39,
+  "OTH": 16,
+  "NS": 4
  },
  "districts": [
   {
    "d": "NP0328",
-   "n": 73,
+   "n": 94,
    "c": {
     "PSYT": 6,
     "CPSY": "ge3",
-    "PSY": 8,
+    "PSY": 10,
     "PNUR": "lt3",
-    "PSC": 36,
-    "CPSW": 0,
+    "PSC": 41,
+    "CPSW": 12,
     "VOL": 15,
-    "OTH": "lt3",
+    "OTH": 3,
     "NS": "lt3"
    }
   },
   {
    "d": "NP0329",
-   "n": 43,
+   "n": 63,
    "c": {
     "PSYT": 0,
     "CPSY": "lt3",
     "PSY": "ge3",
     "PNUR": 0,
-    "PSC": 21,
-    "CPSW": 0,
-    "VOL": 11,
+    "PSC": 25,
+    "CPSW": 18,
+    "VOL": 9,
     "OTH": "lt3",
     "NS": 0
    }
   },
   {
    "d": "NP0330",
-   "n": 23,
+   "n": 29,
    "c": {
     "PSYT": 0,
     "CPSY": "lt3",
     "PSY": 0,
     "PNUR": 0,
-    "PSC": "ge3",
-    "CPSW": 0,
+    "PSC": 23,
+    "CPSW": "ge3",
     "VOL": 0,
     "OTH": 0,
     "NS": 0
@@ -79,16 +80,16 @@ window.WORKFORCE = {
   },
   {
    "d": "NP0327",
-   "n": 40,
+   "n": 45,
    "c": {
-    "PSYT": "lt3",
-    "CPSY": "lt3",
-    "PSY": 3,
+    "PSYT": 3,
+    "CPSY": "ge3",
+    "PSY": 6,
     "PNUR": 0,
-    "PSC": 24,
+    "PSC": "ge3",
     "CPSW": 0,
-    "VOL": 6,
-    "OTH": "lt3",
+    "VOL": "ge3",
+    "OTH": 5,
     "NS": "lt3"
    }
   },
@@ -98,17 +99,28 @@ window.WORKFORCE = {
   },
   {
    "d": "outside",
-   "n": "lt3"
+   "n": 4,
+   "c": {
+    "PSYT": "lt3",
+    "CPSY": 0,
+    "PSY": 0,
+    "PNUR": "lt3",
+    "PSC": 0,
+    "CPSW": 0,
+    "VOL": 0,
+    "OTH": "lt3",
+    "NS": 0
+   }
   },
   {
    "d": "none",
-   "n": 48,
+   "n": 47,
    "c": {
     "PSYT": 3,
     "CPSY": "lt3",
     "PSY": "lt3",
     "PNUR": 0,
-    "PSC": 28,
+    "PSC": 27,
     "CPSW": 0,
     "VOL": 9,
     "OTH": 4,
@@ -120,14 +132,14 @@ window.WORKFORCE = {
   "NP0328": [
    {
     "p": "NP0328301",
-    "n": 30,
+    "n": 42,
     "c": {
      "PSYT": "ge3",
-     "CPSY": 4,
-     "PSY": 4,
+     "CPSY": 3,
+     "PSY": 6,
      "PNUR": 0,
-     "PSC": 17,
-     "CPSW": 0,
+     "PSC": 19,
+     "CPSW": 8,
      "VOL": 0,
      "OTH": "lt3",
      "NS": 0
@@ -141,7 +153,7 @@ window.WORKFORCE = {
      "CPSY": 0,
      "PSY": "lt3",
      "PNUR": "lt3",
-     "PSC": 11,
+     "PSC": "ge3",
      "CPSW": 0,
      "VOL": 0,
      "OTH": 0,
@@ -150,14 +162,14 @@ window.WORKFORCE = {
    },
    {
     "p": "NP0328402",
-    "n": 3,
+    "n": 5,
     "c": {
      "PSYT": 0,
      "CPSY": 0,
      "PSY": "lt3",
      "PNUR": 0,
      "PSC": "lt3",
-     "CPSW": 0,
+     "CPSW": "lt3",
      "VOL": 0,
      "OTH": 0,
      "NS": 0
@@ -165,16 +177,16 @@ window.WORKFORCE = {
    },
    {
     "p": "unnamed",
-    "n": 26,
+    "n": 33,
     "c": {
      "PSYT": "lt3",
      "CPSY": "lt3",
      "PSY": "lt3",
      "PNUR": 0,
-     "PSC": "ge3",
-     "CPSW": 0,
+     "PSC": 11,
+     "CPSW": "lt3",
      "VOL": 15,
-     "OTH": 0,
+     "OTH": "lt3",
      "NS": 0
     }
    }
@@ -182,48 +194,59 @@ window.WORKFORCE = {
   "NP0329": [
    {
     "p": "NP0329402",
-    "n": 5,
+    "n": 14,
     "c": {
-     "PSYT": "lt3",
+     "PSYT": 0,
      "CPSY": 0,
      "PSY": "lt3",
-     "PNUR": "lt3",
+     "PNUR": 0,
      "PSC": "ge3",
-     "CPSW": "lt3",
+     "CPSW": "ge3",
      "VOL": 0,
      "OTH": 0,
-     "NS": "lt3"
+     "NS": 0
     }
    },
    {
     "p": "NP0329403",
-    "n": 10,
+    "n": 13,
     "c": {
      "PSYT": 0,
      "CPSY": "lt3",
      "PSY": 0,
      "PNUR": 0,
-     "PSC": 7,
-     "CPSW": 0,
-     "VOL": "lt3",
+     "PSC": "ge3",
+     "CPSW": 7,
+     "VOL": 0,
      "OTH": 0,
      "NS": 0
     }
    },
    {
     "p": "NP0329404",
-    "n": "lt3"
+    "n": 7,
+    "c": {
+     "PSYT": 0,
+     "CPSY": 0,
+     "PSY": 0,
+     "PNUR": 0,
+     "PSC": 3,
+     "CPSW": 4,
+     "VOL": 0,
+     "OTH": 0,
+     "NS": 0
+    }
    },
    {
     "p": "unnamed",
-    "n": 28,
+    "n": 29,
     "c": {
      "PSYT": 0,
      "CPSY": "lt3",
      "PSY": 6,
      "PNUR": 0,
-     "PSC": 10,
-     "CPSW": 0,
+     "PSC": 9,
+     "CPSW": "lt3",
      "VOL": 9,
      "OTH": "lt3",
      "NS": 0
@@ -245,14 +268,14 @@ window.WORKFORCE = {
    },
    {
     "p": "NP0330409",
-    "n": 3,
+    "n": 5,
     "c": {
      "PSYT": 0,
      "CPSY": 0,
      "PSY": 0,
      "PNUR": 0,
-     "PSC": 3,
-     "CPSW": 0,
+     "PSC": "ge3",
+     "CPSW": "lt3",
      "VOL": 0,
      "OTH": 0,
      "NS": 0
@@ -260,14 +283,14 @@ window.WORKFORCE = {
    },
    {
     "p": "NP0330410",
-    "n": 5,
+    "n": 6,
     "c": {
      "PSYT": 0,
      "CPSY": 0,
      "PSY": 0,
      "PNUR": 0,
-     "PSC": 5,
-     "CPSW": 0,
+     "PSC": "ge3",
+     "CPSW": "lt3",
      "VOL": 0,
      "OTH": 0,
      "NS": 0
@@ -275,7 +298,7 @@ window.WORKFORCE = {
    },
    {
     "p": "unnamed",
-    "n": 13,
+    "n": 14,
     "c": {
      "PSYT": 0,
      "CPSY": "lt3",
@@ -300,16 +323,16 @@ window.WORKFORCE = {
    },
    {
     "p": "unnamed",
-    "n": 38,
+    "n": 43,
     "c": {
-     "PSYT": "lt3",
-     "CPSY": "lt3",
-     "PSY": 3,
+     "PSYT": 3,
+     "CPSY": "ge3",
+     "PSY": 5,
      "PNUR": 0,
-     "PSC": 22,
+     "PSC": 19,
      "CPSW": 0,
      "VOL": 6,
-     "OTH": "lt3",
+     "OTH": 5,
      "NS": "lt3"
     }
    }
@@ -317,6 +340,11 @@ window.WORKFORCE = {
  },
  "organisations": {
   "NP0328": [
+   [
+    "CMC-Nepal",
+    30,
+    false
+   ],
    [
     "TPO Nepal",
     18,
@@ -330,11 +358,6 @@ window.WORKFORCE = {
    [
     "CWIN Nepal",
     15,
-    false
-   ],
-   [
-    "CMC-Nepal",
-    9,
     false
    ],
    [
@@ -366,7 +389,7 @@ window.WORKFORCE = {
   "NP0329": [
    [
     "CMC-Nepal",
-    13,
+    33,
     false
    ],
    [
@@ -407,30 +430,30 @@ window.WORKFORCE = {
     false
    ],
    [
+    "CMC-Nepal",
+    8,
+    false
+   ],
+   [
     "TPO Nepal",
     3,
     false
    ],
    [
-    "CMC-Nepal",
-    "lt3",
-    false
-   ],
-   [
     "",
-    "ge3",
+    6,
     false
    ]
   ],
   "NP0327": [
    [
-    "CWIN Nepal",
-    10,
+    "CMC-Nepal",
+    12,
     false
    ],
    [
-    "CMC-Nepal",
-    7,
+    "CWIN Nepal",
+    10,
     false
    ],
    [
@@ -476,8 +499,8 @@ window.WORKFORCE = {
   ]
  },
  "placed": {
-  "palika": 73,
-  "district_only": 98,
-  "none": 48
+  "palika": 112,
+  "district_only": 115,
+  "none": 47
  }
 };
