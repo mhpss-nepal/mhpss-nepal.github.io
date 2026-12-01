@@ -64,8 +64,12 @@ for cls in re.findall(r'class="([^"]*)"', own):
         if c in ("top", "mast", "brand", "mark"):
             fail.append("index.html reuses the chrome hook class .%s" % c)
 
+# group-*.jpg: the 24 Nov 2026 review workshop group photo, cleared for the
+# Issue 1 page on 30 Nov and chosen by the convener as the home hero on
+# 1 Dec 2026 (from the original IMG_1253, metadata removed).
 CLEARED = {"valley-1920.jpg", "valley-960.jpg", "damage.jpg", "ward.jpg",
-           "iec-display.jpg", "iec-poster.jpg", "plenary.jpg"}
+           "iec-display.jpg", "iec-poster.jpg", "plenary.jpg",
+           "group-1920.jpg", "group-960.jpg"}
 have = set(os.listdir(os.path.join(ROOT, "assets", "story")))
 if have - CLEARED:
     fail.append("assets/story holds photos not cleared for public pages: %s" % sorted(have - CLEARED))

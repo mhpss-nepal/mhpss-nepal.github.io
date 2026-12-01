@@ -34,7 +34,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 #   card: the picture on the home card and on the list (src, w, h, alt key, focus)
 ISSUES = [
     dict(n=1, page="updates-issue-1.html", year=2026,
-         card=("assets/updates/issue-1/group-800.jpg", 800, 600, "u1.alt.hero", "center 60%")),
+         card=("assets/updates/issue-1/plenary-room-800.jpg", 800, 600, "u1.alt.ref", "center 55%")),
+         # 1 Dec 2026: the group photo became the home hero, so the card shows the
+         # hall instead and the same picture is not seen twice on the home page
 ]
 
 KEYS = ("tag", "label", "when", "title", "text")

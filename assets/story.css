@@ -125,6 +125,20 @@ body.story .sv-hero h1{margin:20px 0 0;font-size:clamp(34px,5.2vw,68px);line-hei
 body.story .sv-hero h1 .nw{white-space:nowrap}
 body.story .sv-hero .sv-sub{margin:16px 0 0;font-size:clamp(19px,2vw,24px);line-height:1.4;font-weight:500;color:#fff}
 body.story .sv-hero .sv-cap{left:auto;right:var(--sv-pad);bottom:118px;z-index:2}
+/* Home hero (1 Dec 2026): the group photo of the 24 Nov 2026 review workshop.
+   As on the Issue 1 page, the title sits at the top, in the empty space above
+   the participants, so no face is covered; the hero grows with the width to
+   keep the whole group in view. On phones the photo comes first and the
+   title follows on the deep band. */
+body.story .sv-hero-top{min-height:clamp(560px,58vw,980px);align-items:flex-start}
+body.story .sv-hero-top > img{object-position:center 40%}
+body.story .sv-hero-top::before{background:linear-gradient(180deg,rgba(8,38,43,.80) 0%,rgba(8,38,43,.52) 26%,rgba(8,38,43,0) 46%,rgba(8,38,43,0) 80%,rgba(8,38,43,.35) 100%)}
+body.story .sv-hero-top .sv-wrap{padding-top:44px;padding-bottom:0}
+body.story .sv-hero-top h1{font-size:clamp(32px,4.4vw,60px);text-shadow:0 2px 18px rgba(8,38,43,.55)}
+body.story .sv-hero-top .sv-sub{text-shadow:0 1px 10px rgba(8,38,43,.6);max-width:42em}
+body.story .sv-hero-top .sv-cap{top:24px;bottom:auto}
+body.story .sv-hero-top h1 .l1,body.story .sv-hero-top h1 .l2{display:block}
+body.story .sv-hero-top .sv-sub{text-align:left}
 body.story .sv-wave{position:absolute;left:0;bottom:-1px;width:100%;height:90px;z-index:2;display:block}
 
 /* -------------------------------------------------------------- helplines */
@@ -139,7 +153,7 @@ body.story .hlmini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));ga
 body.story .hlmini li{display:flex;flex-direction:column;gap:4px;border-bottom:0;border-left:1px solid var(--sv-line);padding:4px 0 4px 18px}
 body.story .hlmini .num{font-size:26px;color:var(--sv-teal);line-height:1.05;white-space:nowrap}
 body.story .hlmini li.lead .num{font-size:34px;color:var(--sv-teal)}
-body.story .hlmini .name{font-size:14px;color:var(--sv-body);line-height:1.35;text-align:justify}
+body.story .hlmini .name{font-size:14px;color:var(--sv-body);line-height:1.35;text-align:left}
 
 /* ---------------------------------------------------------- what happened */
 body.story .sv-what{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px;align-items:center;padding:96px 0 40px}
@@ -156,6 +170,10 @@ body.story .sv-ph img{width:100%;height:100%;object-fit:cover}
 body.story .sv-ph.arch{border-radius:999px 999px var(--sv-r) var(--sv-r)}
 body.story .sv-what .vis .sv-ph{height:250px}
 body.story .sv-what .vis .wide{grid-column:span 2;height:300px}
+body.story .sv-cur{padding-top:72px}
+body.story .sv-cur .vis{grid-template-columns:1fr}
+body.story .sv-cur .vis .wide{grid-column:auto;height:360px}
+body.story .sv-what-flood{padding-top:72px}
 
 /* ------------------------------------------------------------------ doors */
 body.story .sv-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:40px 0 96px}
@@ -278,6 +296,14 @@ body.story .sv-sand .golinks a{color:var(--sv-teal);font-weight:700}
   body.story .sv-iec .vis .b{height:200px;width:46%}
   body.story .sv-sand{padding:28px 22px;border-radius:26px;margin-bottom:64px}
   body.story .sv-sand .acts{grid-template-columns:1fr}
+
+  body.story .sv-hero-top{display:block;min-height:0}
+  body.story .sv-hero-top > img{position:relative;inset:auto;height:auto;aspect-ratio:1920/1181}
+  body.story .sv-hero-top::before{display:none}
+  body.story .sv-hero-top h1 .l1,body.story .sv-hero-top h1 .l2{display:inline}
+  body.story .sv-hero-top .sv-wrap{padding-top:22px;padding-bottom:128px}
+  body.story .sv-hero-top .sv-cap{top:calc(61.5vw - 34px);bottom:auto;left:auto;right:12px}
+  body.story .sv-cur .vis .wide{height:220px}
 }
 
 @media (prefers-reduced-motion:reduce){ body.story .sv-door{transition:none} }

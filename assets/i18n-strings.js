@@ -32,7 +32,7 @@ window.I18N_STRINGS = {
       { code: "ne", label: "NEP", name: "नेपाली",   html: "ne" }
     ],
     // Bumped whenever the English changes, so a stale translation is visible.
-    revision: "2026-10-01",
+    revision: "2026-12-01",
 
     /* ---- strings that NO machine may translate --------------------------
        Matched as prefixes, so a PHQ-9 item added next month is protected
@@ -126,6 +126,11 @@ window.I18N_STRINGS = {
          human   = written or checked by a person
        A key absent from both is simply not translated yet. */
     source: { machine: [
+      "home.stamp",
+      "home.hero.title",
+      "home.hero.sub",
+      "home.cur.kicker",
+      "flood.what.src",
       "contact.p001",
       "contact.p002",
       "contact.p003",
@@ -1770,7 +1775,7 @@ window.I18N_STRINGS = {
 
     /* ==== BEGIN layer3-shared: the public website's shared blocks (tools/nav.py), live panels (assets/public-read.js) and map (tools/map-build.py). 16 Sep 2026 ==== */
     "mast.cluster": "Mental health and psychosocial support",
-    "mast.place": "Rasuwa · Nuwakot · flood response",
+    "mast.place": "Coordination · resources · referral",
     "mast.hub": "Coordination hub",
     "ref.strip": "How this system works",
     "ref.architecture": "Architecture",
@@ -1810,6 +1815,11 @@ window.I18N_STRINGS = {
     "story.hero.title": "MHPSS for the <span class=\"nw\">Rasuwa–Bhotekoshi</span> <span class=\"nw\">flood response</span>",
     "story.hero.sub": "Who to call and where to refer.",
     "story.hero.photo": "Nuwakot, 5 October 2026",
+    "home.stamp": "MHPSS Nepal",
+    "home.hero.title": "<span class=\"l1\">Mental health and psychosocial support</span> <span class=\"l2\">in Nepal</span>",
+    "home.hero.sub": "Coordination, resources and referral for MHPSS partners, in emergencies and beyond.",
+    "home.cur.kicker": "Emergency response",
+    "flood.what.src": "Each figure is set out with its source in the Overview below.",
     "story.hl.title": "Helplines that can be called today",
     "story.what.kicker": "What happened",
     "story.what.title": "The Rasuwa–Bhotekoshi flood",
@@ -2203,7 +2213,7 @@ window.I18N_STRINGS = {
 
     /* ---- swept prose: home ---- */
     "home.p002": "<span>Mental health and psychosocial support · Nepal</span>",
-    "home.p012": "This website brings together information on mental health and psychosocial support (MHPSS) in the response, in the sense the IASC Guidelines give the term:",
+    "home.p012": "This website brings together information on mental health and psychosocial support (MHPSS) in Nepal, in the sense the IASC Guidelines give the term:",
     "flood.p060": "Each fact below is quoted from the body that published it, with the source beside it. The sources do not agree on how far the flood reached, because they were written on different days and for different purposes, so no number on this page is given without naming where it came from.",
     "res.p002": "<b>Adding a resource</b> — send the published link through the roles on the <a href=\"contact-us.html\">Contact page</a>. A resource is listed when it can be opened at its source, and under the name its publisher gives it.",
     "contact.contrib.h": "Contributing organisations",
@@ -2250,7 +2260,7 @@ window.I18N_STRINGS = {
     "home.p016": "Gender-based violence services",
     "home.p017": "Protection and child protection",
     "home.p018": "Professional associations and academic departments",
-    "home.p019": "Organisations providing mental health and psychosocial support in the response",
+    "home.p019": "Organisations providing mental health and psychosocial support",
     "home.p020": "WHO Nepal",
     "home.p021": "District health offices, Rasuwa and Nuwakot",
     "home.p022": "<span lang=\"ne\">स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालय</span> / Ministry of Health and Food Safety",
@@ -2833,7 +2843,7 @@ window.I18N_STRINGS = {
     "home.p016": "लैङ्गिक हिंसासम्बन्धी सेवा",
     "home.p017": "संरक्षण (protection) तथा बाल संरक्षण",
     "home.p018": "पेशागत संघ तथा प्राज्ञिक विभागहरू",
-    "home.p019": "प्रतिकार्यमा मानसिक स्वास्थ्य तथा मनोसामाजिक सहयोग प्रदान गरिरहेका संस्थाहरू",
+    "home.p019": "मानसिक स्वास्थ्य तथा मनोसामाजिक सहयोग प्रदान गरिरहेका संस्थाहरू",
     "home.p020": "विश्व स्वास्थ्य संगठन (WHO) नेपाल",
     "home.p021": "रसुवा तथा नुवाकोटका जिल्ला स्वास्थ्य कार्यालयहरू",
     "home.p026": "<span class=\"no\">1</span> ध्येय",
@@ -3090,7 +3100,7 @@ window.I18N_STRINGS = {
     "nav.whoSees": "कसले के देख्न सक्छ",
     /* ==== BEGIN layer3-shared (machine drafts, short strings only) ==== */
     "mast.cluster": "मानसिक स्वास्थ्य तथा मनोसामाजिक सहयोग",
-    "mast.place": "रसुवा · नुवाकोट · बाढी प्रतिकार्य",
+    "mast.place": "समन्वय · स्रोत सामग्री · रेफरल",
     "mast.hub": "समन्वय केन्द्र",
     "ref.strip": "यो प्रणाली कसरी काम गर्छ",
     "ref.architecture": "संरचना",
@@ -3491,6 +3501,11 @@ window.I18N_STRINGS = {
     "story.hero.title": "MHPSS: <span class=\"nw\">रसुवा–भोटेकोसी</span> <span class=\"nw\">बाढी प्रतिकार्यका लागि</span>",
     "story.hero.sub": "कसलाई फोन गर्ने र कहाँ रेफर गर्ने।",
     "story.hero.photo": "नुवाकोट, ५ अक्टोबर २०२६",
+    "home.stamp": "MHPSS नेपाल",
+    "home.hero.title": "<span class=\"l1\">नेपालमा</span> <span class=\"l2\">मानसिक स्वास्थ्य तथा मनोसामाजिक सहयोग</span>",
+    "home.hero.sub": "MHPSS साझेदार संस्थाहरूका लागि समन्वय, स्रोत सामग्री र रेफरल, आपतकालीन अवस्थामा र त्यसपछि पनि।",
+    "home.cur.kicker": "आपतकालीन प्रतिकार्य",
+    "flood.what.src": "प्रत्येक तथ्याङ्क तलको समग्र विवरणमा त्यसको स्रोतसहित राखिएको छ।",
     "story.hl.title": "आज फोन गर्न सकिने हेल्पलाइन",
     "story.what.kicker": "के भयो",
     "story.what.title": "रसुवा–भोटेकोसी बाढी",
@@ -3539,7 +3554,7 @@ window.I18N_STRINGS = {
     "wf.src": "<b>स्रोत</b> — बाढी प्रतिकार्यको मानसिक स्वास्थ्य गतिविधि पानाका चार कर्मचारी सूची “Groups of MH on ground; the mental health workforce list; PSYCHIATRISTS; 1115 Hello Health Helpline” — १४ सेप्टेम्बर २०२६ मा निकालिएका, र नाम वा नम्बरबिना प्रति व्यक्ति एक पङ्क्तिमा जोडिएका। <b>सूचीमा मिति छैन:</b> सूचीमा हुनुले व्यक्ति आज त्यहाँ खटिएको देखाउँदैन। धेरै सूचीमा भएको व्यक्ति एक पटक गणना हुन्छ। पालिका कार्यस्थलले नाम दिएमा वा त्रिशूली अस्पताल (Bidur) भनेमा मात्र दिइन्छ; अन्यथा त्यो व्यक्ति जिल्लामा गणना हुन्छ। पेसागत वर्गहरू १७ सेप्टेम्बर २०२६ मा मन्त्रालयसँग सहमत सूचीअनुसार छन्: वरिष्ठ मनोसामाजिक परामर्शकर्तालाई मनोसामाजिक परामर्शकर्ता मानिन्छ।",
     "refdir.find.scope": "<b>अस्पताल</b> — नक्सामा रहेका जिल्लाका जिल्ला र प्रदेश अस्पताल, र काठमाडौं र ललितपुरका चारवटा रेफरल अस्पताल, १७ सेप्टेम्बर २०२६ मा तिनीहरूका आफ्नै वेबसाइटबाट पढिएका (जसका पृष्ठ सरेका दुई अस्पताल १ अक्टोबर २०२६ मा हटाइए)। अस्पताल त्यसको आफ्नै पृष्ठले भनेको कुराका लागि मात्र सूचीबद्ध हुन्छ, त्यसका आफ्नै शब्दमा उद्धृत गरिएको। अस्पतालका लागि, <i>प्रदायक</i> भन्नाले त्यहाँ नामित मनोचिकित्सा विभाग, इकाइ वा विशेषज्ञ चिकित्सक हो, कहिल्यै व्यक्ति होइन। नक्सामा प्रत्येक अस्पताल त्यसको आफ्नै स्थानमा स्थान चिन्ह हो, “OpenStreetMap” बाट लिइएको र त्यसको ठेगानाले नामित गरेको पालिकाभित्र पर्छ भनी जाँचिएको। निजी अस्पताल र क्लिनिक सूचीबद्ध छैनन्। सूचीमा हुनु भनेको सेवा आज खुला छ भन्ने होइन: यात्रा गर्नुअघि फोन गर्नुहोस्।",
     "refdir.dir.published": "प्रकाशित पङ्क्तिहरू खण्ड २, “Find a service” मा देखिन्छन्, जहाँ तिनलाई छान्न सकिन्छ र नक्सामा कोरिन्छन्।",
-    "home.p012": "यो वेबसाइटले प्रतिकार्यमा मानसिक स्वास्थ्य तथा मनोसामाजिक सहयोग (MHPSS) सम्बन्धी जानकारी एकसाथ राख्छ, “IASC Guidelines” ले यो शब्दलाई दिएको अर्थमा:",
+    "home.p012": "यो वेबसाइटले नेपालमा मानसिक स्वास्थ्य तथा मनोसामाजिक सहयोग (MHPSS) सम्बन्धी जानकारी एकसाथ राख्छ, “IASC Guidelines” ले यो शब्दलाई दिएको अर्थमा:",
     "contact.contrib.p": "तल सूचीबद्ध संस्थाहरू नेपालको मानसिक स्वास्थ्य तथा मनोसामाजिक सहयोग प्रतिकार्यमा योगदान गर्छन्। WHO Nepal र स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालय तिनीहरूको लोगो र एम्ब्लेमसहित देखाइएका छन्; अन्य प्रत्येक संस्था नाम दिन सहमत भएपछि सूचीबद्ध हुन्छ, र फाइल उपलब्ध गराएपछि त्यसको लोगो थपिन्छ।",
     "res.gallery.heading": "सङ्ग्रह हेर्नुहोस्",
     "res.gallery.count": "{n} वस्तु, प्रत्येक प्रकाशन गर्ने निकायसँग",
