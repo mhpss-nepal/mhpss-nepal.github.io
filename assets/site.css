@@ -624,6 +624,9 @@ html[lang="ne"] .hlc .np{display:none}
 .fc-map{margin-top:7px}
 .fcard.flash{box-shadow:0 0 0 3px var(--wh)}
 .mapkey i.pin{width:12px;height:16px;border:0;border-radius:6px 6px 6px 0;transform:rotate(-45deg);background:var(--wh-dd)}
+.mapkey .keykinds{display:contents}
+.mapkey .keykinds span{display:inline-flex;align-items:center;gap:6px}
+.mapkey .keykinds svg{flex:0 0 auto}
 @media (max-width:640px){ .lm-pin svg{transform:scale(.8);transform-origin:50% 100%} }
 /* the providers tier: a person's qualification and organisation under the name */
 .fcard .fc-qual{margin:3px 0 0;font-size:15px;font-weight:600;color:var(--hc-ink)}

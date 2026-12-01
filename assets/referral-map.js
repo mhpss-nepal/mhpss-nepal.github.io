@@ -148,6 +148,14 @@
       '<path d="M16 41c-1.2-5.6-12-14.6-12-24a12 12 0 1 1 24 0c0 9.4-10.8 18.4-12 24z" fill="' + DEEPER + '" stroke="#fff" stroke-width="2"/>' +
       '<path d="M13.6 9.5h4.8v5.1h5.1v4.8h-5.1v5.1h-4.8v-5.1H8.5v-4.8h5.1z" fill="#fff"/></svg>';
 
+    /* one pin per kind of place (assets/referral-icons.js, 1 December 2026);
+       a hospital keeps exactly the pin above, so nothing changes for it */
+    function pinFor(kind) {
+      var I = window.REFDIR_ICONS;
+      if (!kind || kind === "FAC-HF" || !I || !I.byCode[kind] || I.byCode[kind].noPin) return pinSvg;
+      return I.pin(kind, 32).replace('role="img"', 'aria-hidden="true" focusable="false"');
+    }
+
     function popupHtml(e) {
       var ne = e.name.ne ? '<span class="np" lang="ne">' + esc(e.name.ne) + "</span>" : "";
       return '<div class="lm-pop"><b>' + esc(e.name.en) + "</b>" + ne +
@@ -164,7 +172,7 @@
       pins.clearLayers(); PIN = {};
       (d.pins || []).forEach(function (e) {
         var m = L.marker([e.lat, e.lon], {
-          icon: L.divIcon({ className: "lm-pin", html: pinSvg, iconSize: [32, 42], iconAnchor: [16, 41], popupAnchor: [0, -36] }),
+          icon: L.divIcon({ className: "lm-pin", html: pinFor(e.kind), iconSize: [32, 42], iconAnchor: [16, 41], popupAnchor: [0, -36] }),
           title: e.name.en, alt: e.name.en, keyboard: true, riseOnHover: true, zIndexOffset: 1000
         });
         m.bindPopup(popupHtml(e), { className: "lm-popwrap", maxWidth: 260 });

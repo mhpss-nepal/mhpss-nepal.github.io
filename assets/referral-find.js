@@ -137,6 +137,8 @@
         outside: e.outside || "",
         pcode: e.pcode && PAL[e.pcode] ? e.pcode : null,
         pin: e.pin && typeof e.pin.lat === "number" ? e.pin : null,
+        host: e.host || (e.kind === "hospital" ? "FAC-HF" : null),
+        sensitive: !!e.sensitive,
         services: Object.keys(e.services || {}),
         cadres: today(Object.keys(e.cadres || {})),
         modes: today(Object.keys(e.modes || {}))
@@ -587,7 +589,7 @@
       if (e.tier === "phone") return;
       var p = palikaOf(e);
       if (e.tier === "official") {
-        if (e.pin) pins.push({ id: e.id, name: e.name, lat: e.pin.lat, lon: e.pin.lon, place: placeText(e), outside: e.adm2 === "outside" });
+        if (e.pin && !e.sensitive) pins.push({ id: e.id, name: e.name, lat: e.pin.lat, lon: e.pin.lon, place: placeText(e), outside: e.adm2 === "outside", kind: e.host || "FAC-HF" });
         if (p) hit[p] = true;
         return;
       }
@@ -625,7 +627,16 @@
     }
     var k = $("keyHit"); if (k) k.hidden = !Object.keys(palCounts).length;
     var kd = $("keyDhit"); if (kd) kd.hidden = !Object.keys(distCounts).length;
-    var kp = $("keyPin"); if (kp) kp.hidden = !pins.length;
+    var kp = $("keyPin"); if (kp) kp.hidden = !pins.some(function (x) { return x.kind === "FAC-HF"; });
+    var kk = $("keyKinds"), I = window.REFDIR_ICONS;
+    if (kk && I) {
+      var seen = {};
+      pins.forEach(function (x) { if (x.kind !== "FAC-HF" && I.byCode[x.kind]) seen[x.kind] = true; });
+      kk.innerHTML = I.kinds.filter(function (x) { return seen[x.k]; }).map(function (x) {
+        return '<span>' + I.chip(x.k, 16) + "<em>" + x.en + "</em></span>";
+      }).join("");
+      kk.hidden = !kk.innerHTML;
+    }
   }
 
   function chooseDistrict(code) {
