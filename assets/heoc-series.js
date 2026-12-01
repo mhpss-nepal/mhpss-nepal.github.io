@@ -16,11 +16,14 @@
    their files could not be opened (1 October 2026); the line joins the
    reports that could, at their own dates.
 
+   Read again on 1 December 2026: #37 to #48 added; #48 (15 October 2026)
+   is the last report the dashboard lists.
+
    TO ADD A REPORT: append its row, with the date printed on page 1 and the
    four numbers as printed. Nothing else changes.
    ===================================================================== */
 window.HEOC_SERIES = {
-  read: "2026-10-01",
+  read: "2026-12-01",
   source: "https://heoc.mohp.gov.np/flashflood/",
   rows: [
     /* report, date printed, services till date, personnel in field,
@@ -37,7 +40,23 @@ window.HEOC_SERIES = {
     { n: 33, d: "2026-09-27", svc: 13829, staff: 54,  day: 68,   calls: 2 },
     { n: 34, d: "2026-09-28", svc: 13997, staff: 57,  day: 168,  calls: 3 },
     { n: 35, d: "2026-09-29", svc: 14243, staff: 57,  day: 246,  calls: 1 },
-    { n: 36, d: "2026-09-30", svc: 14427, staff: 57,  day: 184,  calls: 2 }
+    { n: 36, d: "2026-09-30", svc: 14427, staff: 57,  day: 184,  calls: 2 },
+    { n: 37, d: "2026-10-01", svc: 14625, staff: 57,  day: 198,  calls: 2 },
+    { n: 38, d: "2026-10-02", svc: 15123, staff: 70,  day: 498,  calls: 1 },
+    { n: 39, d: "2026-10-03", svc: 15453, staff: 70,  day: 330,  calls: 3 },
+    { n: 40, d: "2026-10-04", svc: 15516, staff: 35,  day: 63,   calls: 1 },
+    /* from #41 a one-page summary in Nepali: the cumulative figure is printed
+       as "kul pahunch" (total reach); each day's rise equals the on-site
+       psychosocial counselling printed for that day (e.g. #42 to #43:
+       16,306 + 559 = 16,865), so it continues the count of services */
+    { n: 41, d: "2026-10-06", svc: 15984, staff: 70,  day: 320,  calls: 3 },
+    { n: 42, d: "2026-10-07", svc: 16306, staff: 70,  day: 322,  calls: 1 },
+    { n: 43, d: "2026-10-08", svc: 16865, staff: 70,  day: 559,  calls: 2 },
+    { n: 44, d: "2026-10-09", svc: 16981, staff: 70,  day: 116,  calls: 2 },
+    { n: 45, d: "2026-10-10", svc: 17268, staff: 70,  day: 287,  calls: 3 },
+    { n: 46, d: "2026-10-12", svc: 17329, staff: 70,  day: 39,   calls: 2 },
+    { n: 47, d: "2026-10-13", svc: 17501, staff: 70,  day: 172,  calls: 3 },
+    { n: 48, d: "2026-10-15", svc: 17892, staff: 70,  day: 167,  calls: 4 }
   ]
 };
 

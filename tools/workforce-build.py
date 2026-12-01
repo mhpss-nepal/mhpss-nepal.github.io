@@ -2,7 +2,7 @@
 """
 MHPSS Nepal -- staff deployed, by district and palika (Referral Directory, section 5).
 
-    python3 tools/workforce-build.py build <de-identified roster .xlsx>
+    python3 tools/workforce-build.py build <de-identified roster .xlsx> [<CMC-Nepal HR list .xlsx>]
     python3 tools/workforce-build.py check
 
 WHAT IT READS. The de-identified workforce roster the data workstream built from
@@ -29,6 +29,13 @@ Trishuli Hospital, whose printed address is in Bidur (assets/referral-facilities
 A holding centre or a school named without its palika counts in its district,
 "palika not stated". Palika codes are COD-AB's, as assets/referral-geo.js draws them.
 
+TWO DATES (1 Dec 2026, the Coordinator's decision). CMC-Nepal sent an updated
+staff list (its "Human Resource Mapping for Flash Flood Response", saved by
+CMC-Nepal on 19 November 2026) and confirms it is current. When that list is
+given as the second argument, every roster row whose organisation is CMC-Nepal
+is replaced by the people on it; only designation, district and municipality
+are read -- no name, phone or e-mail leaves the file. The other organisations
+stay as exported on 14 September 2026, and the page says which date is which.
 CADRES follow the list agreed with EDCD on 17 September 2026 (codes.js 0.3.0) and
 the twelve codes approved that afternoon: senior psychosocial counsellors are
 counted with psychosocial counsellors, a psychologist whose label as written says
@@ -201,7 +208,39 @@ def total(n):
 
 
 # ------------------------------------------------------------------ build
-def build(path):
+CMC_DATE = "2026-11-19"
+CMC_CADRE = [                      # designation as CMC-Nepal writes it -> (code, written)
+    (r"^sr\.?\s*ps\s*counsell?or|senior\s*psychosocial", "SPSC"),
+    (r"^ps\s*counsell?or|psychosocial\s*counsell?or", "PSC"),
+    (r"^cpsw\b|community\s*psycho", "OTH"),
+    (r"clinical\s*psycholog", "PSY"),
+    (r"psycholog", "PSY"),
+    (r"psychiatrist", "PSYT"),
+]
+
+
+def cmc_people(path):
+    """the CMC-Nepal HR list, read as roster rows: (code, written, district, place)"""
+    import openpyxl
+    ws = openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0]
+    out = []
+    for r in ws.iter_rows(min_row=4, values_only=True):
+        sn, name, desig = r[0], r[1], r[2]
+        if not name:                       # section rows (donor names) carry no person
+            continue
+        written = str(desig or "").strip()
+        code = "OTH" if written else "NOT STATED"
+        for pat, c in CMC_CADRE:
+            if re.search(pat, written, re.I):
+                code = c
+                break
+        dist = str(r[8] or "").strip()
+        mun = str(r[9] or "").strip()
+        out.append((code, written, dist, ", ".join(x for x in (mun, dist) if x)))
+    return out
+
+
+def build(path, cmc=None):
     import openpyxl
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     ws = wb["Roster"]
@@ -221,6 +260,8 @@ def build(path):
         if not r or not r[H["Person ID"]]:
             continue
         g = lambda k: "" if r[H[k]] is None else str(r[H[k]])
+        if cmc and "CMC-Nepal" in g("Organisation(s)"):
+            continue
         cad = cadre_of(g("Cadre code"), g("Cadre as written"))
         orgs = []
         for o in g("Organisation(s)").split(" | "):
@@ -250,6 +291,21 @@ def build(path):
                 if re.search(pat, p, re.I):
                     outside = True
         people.append({"c": cad, "orgs": orgs or [("", False)], "d": dists, "p": pals, "out": outside})
+
+    if cmc:
+        for code, written, dist, place in cmc_people(cmc):
+            cad = cadre_of(code, written)
+            dists, outside, pals = set(), False, set()
+            if dist in DISTRICT:
+                dists.add(DISTRICT[dist])
+            for d2, pat, pc in PALIKA:
+                if re.search(pat, place, re.I) and (not dists or d2 in dists):
+                    pals.add(pc)
+                    dists.add(d2)
+            for pat in OUTSIDE:
+                if re.search(pat, place, re.I):
+                    outside = True
+            people.append({"c": cad, "orgs": [("CMC-Nepal", False)], "d": dists, "p": pals, "out": outside})
 
     n_people = len(people)
     ctot = {c: sum(1 for x in people if x["c"] == c) for c in CADRES}
@@ -328,6 +384,7 @@ def build(path):
     data = {
         "schema": 1,
         "exported": "2026-09-14",
+        "exported_cmc": CMC_DATE if cmc else None,
         "built": datetime.date.today().isoformat(),
         "floor": FLOOR,
         "people": n_people,
@@ -445,7 +502,7 @@ def check():
 
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "build":
-        sys.exit(build(sys.argv[2]))
+        sys.exit(build(sys.argv[2], sys.argv[3] if len(sys.argv) >= 4 else None))
     if len(sys.argv) >= 2 and sys.argv[1] == "check":
         sys.exit(check())
     print(__doc__)

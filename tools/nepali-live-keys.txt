@@ -532,3 +532,6 @@ home.hero.sub
 home.cur.kicker
 flood.what.src
 home.stamp
+home.edcd
+iec.soon.h
+iec.soon.x
