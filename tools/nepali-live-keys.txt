@@ -113,6 +113,7 @@ hl.cmc.meta
 hl.cmc.name
 hl.all
 hl.note
+hl.src
 hl.tpo.from
 hl.tpo.kind
 hl.tpo.meta

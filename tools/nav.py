@@ -285,6 +285,10 @@ def help_block(key):
         out.append('</ul>')
         out.append('<p class="golinks"><a href="flood-response.html#helplines" data-i18n="hl.all"></a></p>')
         return "\n".join(out)
+    # 2 Dec 2026 (Adib Asrori): compact cards -- icon, kind, the number as a
+    # call button, name -- centred, with every number on one line across the
+    # row. What each line is and where its number was read move to one
+    # disclosure under the row, so the sources stay one tap away.
     out = ['<div class="hl">']
     for k, css, tel, shown, np, ic in HELPLINES:
         out.append('  <div class="hlc%s">' % ((" " + css) if css else ""))
@@ -293,10 +297,16 @@ def help_block(key):
         out.append('    <span class="name" data-i18n="hl.%s.name"></span>' % k)
         if np:
             out.append('    <span class="np" lang="ne" data-i18n-skip>%s</span>' % np)
-        out.append('    <p class="meta" data-i18n="hl.%s.meta"></p>' % k)
-        out.append('    <p class="from" data-i18n="hl.%s.from" data-i18n-html></p>' % k)
         out.append('  </div>')
     out.append('</div>')
+    out.append('<details class="hlsrc">')
+    out.append('  <summary data-i18n="hl.src"></summary>')
+    out.append('  <dl>')
+    for k, css, tel, shown, np, ic in HELPLINES:
+        out.append('    <div class="hlsrow"><dt><span data-i18n="hl.%s.name"></span> <a href="tel:%s" data-i18n-skip>%s</a></dt>' % (k, tel, shown))
+        out.append('      <dd><p class="meta" data-i18n="hl.%s.meta"></p><p class="from" data-i18n="hl.%s.from" data-i18n-html></p></dd></div>' % (k, k))
+    out.append('  </dl>')
+    out.append('</details>')
     out.append('<p class="hlnote" data-i18n="hl.note"></p>')
     return "\n".join(out)
 
