@@ -562,3 +562,14 @@ vid.en.1
 vid.en.2
 vid.en.3
 vid.en.4
+vid.np.g1
+vid.np.g2
+vid.np.g3
+vid.np.11
+vid.np.12
+vid.np.13
+vid.np.14
+vid.np.15
+vid.np.16
+vid.np.17
+vid.np.18
