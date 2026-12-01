@@ -233,26 +233,52 @@ def foot_block(key):
 # helpline number on a public MHPSS page is worse than none. So they are
 # written once, here, and generated into both pages between
 #   <!--NAV:help KEY--> ... <!--/NAV-->
-# A number is listed only where the service itself, or the Ministry, prints
-# it -- read on 16 Sep 2026, source beside each one. 1145 (National Women
-# Commission, on its own site) and 1098 (Child Helpline Nepal, on the page of
-# CWIN Nepal, which runs it) were added on 1 Oct 2026, once those pages had
-# been read.
+# A number is listed only where the service itself prints it or gives it in
+# writing, or where the Ministry prints it -- read on 16 Sep 2026, source beside
+# each one. 1145 (National Women Commission, on its own site) and 1098 (Child
+# Helpline Nepal, on the page of CWIN Nepal, which runs it) were added on
+# 1 Oct 2026, once those pages had been read. The CMC-Nepal toll-free number
+# was added on 1 Dec 2026 from CMC-Nepal's own written request (its focal
+# point, to the coordination team); cmcnepal.org.np did not print it when read
+# that day, and its card says so.
+#
+# 1 Dec 2026 (Adib Asrori): the cards were redrawn so the number reads as a
+# button to call rather than a bare figure -- an icon for the kind of line,
+# the number in a pill with a telephone mark, the description set ragged
+# (justified text opened wide gaps in a narrow card), the source under a rule.
 HELPLINES = [
-    # (key, css, tel, shown number, official Nepali name or None)
-    ("1166", "lead", "1166",        "1166",          "आत्महत्या रोकथाम हेल्पलाइन सेवा"),
-    ("tpo",  "",     "16600102005", "1660 010 2005", None),
-    ("1145", "",     "1145",        "1145",          "राष्ट्रिय महिला आयोग"),
-    ("1098", "",     "1098",        "1098",          None),
-    ("1115", "",     "1115",        "1115",          None),
+    # (key, css, tel, shown number, official Nepali name or None, icon)
+    ("1166", "lead", "1166",        "1166",          "आत्महत्या रोकथाम हेल्पलाइन सेवा", "heart"),
+    ("tpo",  "",     "16600102005", "1660 010 2005", None,                              "talk"),
+    ("cmc",  "",     "18105000402", "1810 500 0402", None,                              "talk"),
+    ("1145", "",     "1145",        "1145",          "राष्ट्रिय महिला आयोग",             "shield"),
+    ("1098", "",     "1098",        "1098",          None,                              "child"),
+    ("1115", "",     "1115",        "1115",          None,                              "health"),
 ]
+
+# Line icons, drawn for this site (24-unit grid, stroke only, no fill), so the
+# cards carry no third-party artwork. aria-hidden: the kind label says it.
+ICONS = {
+    "heart":  '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    "talk":   '<path d="M5 5.5h14v9.5H10l-5 4z"/><path d="M8.5 9.5h7M8.5 12h4.5"/>',
+    "shield": '<path d="M12 3.5l7 2.8v5c0 4.3-2.9 7.6-7 9.2-4.1-1.6-7-4.9-7-9.2v-5z"/><path d="M9 12l2 2 4-4"/>',
+    "child":  '<circle cx="12" cy="12" r="8"/><path d="M9 14.2c1.6 1.4 4.4 1.4 6 0"/><path d="M9.5 10h.01M14.5 10h.01"/>',
+    "health": '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
+}
+PHONE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6.4 1.2 3.6-1.8 1.4'
+         'a12 12 0 0 0 6.5 6.5l1.4-1.8 3.6 1.2.4 2.6c0 .9-.7 1.6-1.6 1.6A16.9 16.9 0 0 1 5 5.1'
+         'c0-.9.7-1.6 1.6-1.6z"/></svg>')
+
+def icon(name):
+    return ('<span class="hlico" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
+            % ICONS[name])
 
 def help_block(key):
     if key == "home":
         # the home page carries the numbers only, and sends the reader on to
         # the full cards -- same data, so it cannot disagree with them
         out = ['<ul class="hlmini">']
-        for k, css, tel, shown, np in HELPLINES:
+        for k, css, tel, shown, np, ic in HELPLINES:
             out.append('  <li%s><a class="num" href="tel:%s" data-i18n-skip>%s</a>'
                        '<span class="name" data-i18n="hl.%s.name"></span></li>'
                        % ((' class="%s"' % css) if css else "", tel, shown, k))
@@ -260,10 +286,10 @@ def help_block(key):
         out.append('<p class="golinks"><a href="flood-response.html#helplines" data-i18n="hl.all"></a></p>')
         return "\n".join(out)
     out = ['<div class="hl">']
-    for k, css, tel, shown, np in HELPLINES:
+    for k, css, tel, shown, np, ic in HELPLINES:
         out.append('  <div class="hlc%s">' % ((" " + css) if css else ""))
-        out.append('    <span class="kind" data-i18n="hl.%s.kind"></span>' % k)
-        out.append('    <a class="num" href="tel:%s" data-i18n-skip>%s</a>' % (tel, shown))
+        out.append('    <div class="hlhead">%s<span class="kind" data-i18n="hl.%s.kind"></span></div>' % (icon(ic), k))
+        out.append('    <a class="num" href="tel:%s" data-i18n-skip><span class="ph">%s</span><span class="dg">%s</span></a>' % (tel, PHONE, shown))
         out.append('    <span class="name" data-i18n="hl.%s.name"></span>' % k)
         if np:
             out.append('    <span class="np" lang="ne" data-i18n-skip>%s</span>' % np)

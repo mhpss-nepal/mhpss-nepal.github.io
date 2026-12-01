@@ -107,6 +107,10 @@ hl.1166.from
 hl.1166.kind
 hl.1166.meta
 hl.1166.name
+hl.cmc.from
+hl.cmc.kind
+hl.cmc.meta
+hl.cmc.name
 hl.all
 hl.note
 hl.tpo.from
