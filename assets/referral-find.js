@@ -30,6 +30,7 @@
   var C = window.CODES || {};
   var F = window.REFERRAL_FACILITIES || { entries: [], not_listed: [] };
   var G = window.REFERRAL_GEO || { pal: [], dist: [] };
+  var S = window.REFERRAL_SCHOOLS || { entries: [] };
 
   /* the districts drawn on the map, in the order tools/map-build.py reads
      them; map-build.py check compares this list with its own */
@@ -142,6 +143,22 @@
         services: Object.keys(e.services || {}),
         cadres: today(Object.keys(e.cadres || {})),
         modes: today(Object.keys(e.modes || {}))
+      };
+    });
+  }
+  /* schools with a trained School Health Nurse (assets/referral-schools.js,
+     1 December 2026): one entry per school, no person named; a pin stays
+     provisional until the school confirms it */
+  function schoolEntries() {
+    var role = S.role || {};
+    return (S.entries || []).map(function (e) {
+      var pin = e.pin && typeof e.pin.lat === "number" ? e.pin : null;
+      return {
+        tier: "school", id: e.id, src: e, name: e.name || {},
+        adm2: e.district || null,
+        pcode: e.pcode && PAL[e.pcode] ? e.pcode : null,
+        pin: pin, host: "SCH", provisional: !!(pin && !pin.confirmed),
+        services: (role.services || []).slice(), cadres: today(role.cadres), modes: today(role.modes)
       };
     });
   }
@@ -471,6 +488,48 @@
     return g;
   }
 
+  /* schools: one card per palika, the schools inside it, the role once */
+  function schoolGroup(list) {
+    var g = el("div", "fgroup");
+    g.setAttribute("data-tier", "school");
+    var h = el("h3", null, t("refdir.find.tier.school"));
+    h.appendChild(el("span", "n", String(list.length)));
+    g.appendChild(h);
+    g.appendChild(el("p", "fc-meta", t("refdir.find.school.role")));
+    g.appendChild(el("p", "fc-src", t("refdir.find.school.approx", { date: when(S.confirm_by) }) + " " + t("refdir.find.school.contact")));
+    var ul = el("ul", "fcards");
+    partnerPlaces(list).forEach(function (rows) {
+      var li = el("li", "fcard");
+      /* folded: 106 schools would be a very long page on a phone */
+      var det = el("details", "fschool-pl");
+      if (state.pal && rows[0].pcode === state.pal) det.open = true;
+      var sm = el("summary");
+      var hb = el("b", null, placeText(rows[0])); sm.appendChild(hb);
+      sm.appendChild(el("span", "n", String(rows.length)));
+      det.appendChild(sm);
+      var sl = el("ul", "fschools");
+      rows.slice().sort(function (a, b) { return (a.name.en || "").localeCompare(b.name.en || ""); }).forEach(function (e) {
+        var si = el("li"); si.id = "fc-" + e.id;
+        var nm = el("span", null, e.name.en || ""); nm.setAttribute("data-i18n-skip", ""); si.appendChild(nm);
+        if (e.pin && M) {
+          var go = el("button", "fc-map", t("refdir.find.onmap")); go.type = "button";
+          go.addEventListener("click", function () {
+            var wrap = $("find") && $("find").querySelector(".findmap");
+            if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+            M.openPin(e.id);
+          });
+          si.appendChild(go);
+        }
+        sl.appendChild(si);
+      });
+      det.appendChild(sl);
+      li.appendChild(det);
+      ul.appendChild(li);
+    });
+    g.appendChild(ul);
+    return g;
+  }
+
   function group(tier, list, emptyNode) {
     var g = el("div", "fgroup");
     g.setAttribute("data-tier", tier);
@@ -515,19 +574,20 @@
   function render() {
     var oo = sel.dist && sel.dist.querySelector('option[value="outside"]');
     if (oo) oo.textContent = outsideLabel();
-    var all = officialEntries().concat(providerRows, partnerRows);
+    var all = officialEntries().concat(schoolEntries(), providerRows, partnerRows);
     var what = all.filter(matchesWhat);
     var shown = what.filter(matchesWhere);
     var official = shown.filter(function (e) { return e.tier === "official"; });
     var provider = shown.filter(function (e) { return e.tier === "provider"; });
     var partner = shown.filter(function (e) { return e.tier === "partner"; });
     var phone = shown.filter(function (e) { return e.tier === "phone"; });
+    var school = shown.filter(function (e) { return e.tier === "school"; });
 
     /* the summary line, read aloud when it changes */
     var sum = $("fSum");
     if (sum) {
       /* hospitals and partner organisations are places; a provider is a person */
-      var places = official.length + (window.PUBLIC_STATS ? partner.length : partnerPlaces(partner).length);
+      var places = official.length + school.length + (window.PUBLIC_STATS ? partner.length : partnerPlaces(partner).length);
       if (!places && !provider.length && !phone.length) {
         sum.textContent = t("refdir.find.sum0");
       } else if (providerRows.length) {
@@ -543,6 +603,7 @@
     if (res) {
       res.textContent = "";
       res.appendChild(group("official", official, el("p", "fempty", t("refdir.find.none.official"))));
+      if (school.length) res.appendChild(schoolGroup(school));
       /* The provider and partner tiers came from public_stats in the old
          register. The public site stopped reading it on 7 October 2026, so
          without window.PUBLIC_STATS only hospitals and helplines are drawn. */
@@ -588,8 +649,9 @@
     shown.forEach(function (e) {
       if (e.tier === "phone") return;
       var p = palikaOf(e);
-      if (e.tier === "official") {
-        if (e.pin && !e.sensitive) pins.push({ id: e.id, name: e.name, lat: e.pin.lat, lon: e.pin.lon, place: placeText(e), outside: e.adm2 === "outside", kind: e.host || "FAC-HF" });
+      if (e.tier === "official" || e.tier === "school") {
+        if (e.pin && !e.sensitive) pins.push({ id: e.id, name: e.name, lat: e.pin.lat, lon: e.pin.lon, place: placeText(e), outside: e.adm2 === "outside",
+          kind: e.host || "FAC-HF", provisional: !!e.provisional, confirmBy: e.provisional ? when(S.confirm_by) : "" });
         if (p) hit[p] = true;
         return;
       }
@@ -627,13 +689,19 @@
     }
     var k = $("keyHit"); if (k) k.hidden = !Object.keys(palCounts).length;
     var kd = $("keyDhit"); if (kd) kd.hidden = !Object.keys(distCounts).length;
-    var kp = $("keyPin"); if (kp) kp.hidden = !pins.some(function (x) { return x.kind === "FAC-HF"; });
+    var kp = $("keyPin"); if (kp) kp.hidden = !pins.some(function (x) { return x.kind === "FAC-HF" && !x.provisional; });
     var kk = $("keyKinds"), I = window.REFDIR_ICONS;
     if (kk && I) {
       var seen = {};
-      pins.forEach(function (x) { if (x.kind !== "FAC-HF" && I.byCode[x.kind]) seen[x.kind] = true; });
+      var prov = {};
+      pins.forEach(function (x) {
+        if (!I.byCode[x.kind]) return;
+        if (x.provisional) prov[x.kind] = true; else if (x.kind !== "FAC-HF") seen[x.kind] = true;
+      });
       kk.innerHTML = I.kinds.filter(function (x) { return seen[x.k]; }).map(function (x) {
         return '<span>' + I.chip(x.k, 16) + "<em>" + x.en + "</em></span>";
+      }).join("") + I.kinds.filter(function (x) { return prov[x.k]; }).map(function (x) {
+        return '<span>' + I.chip(x.k, 16, true) + "<em>" + (x.k === "SCH" ? t("refdir.find.key.schoolApprox") : x.en) + "</em></span>";
       }).join("");
       kk.hidden = !kk.innerHTML;
     }
@@ -653,7 +721,7 @@
   }
   function countAt(code) {
     var n = 0;
-    officialEntries().concat(providerRows, partnerRows).filter(matchesWhat).forEach(function (e) {
+    officialEntries().concat(schoolEntries(), providerRows, partnerRows).filter(matchesWhat).forEach(function (e) {
       if (e.tier !== "phone" && palikaOf(e) === code) n++;
     });
     return n;

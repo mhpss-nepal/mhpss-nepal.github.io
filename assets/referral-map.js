@@ -150,16 +150,17 @@
 
     /* one pin per kind of place (assets/referral-icons.js, 1 December 2026);
        a hospital keeps exactly the pin above, so nothing changes for it */
-    function pinFor(kind) {
+    function pinFor(kind, provisional) {
       var I = window.REFDIR_ICONS;
-      if (!kind || kind === "FAC-HF" || !I || !I.byCode[kind] || I.byCode[kind].noPin) return pinSvg;
-      return I.pin(kind, 32).replace('role="img"', 'aria-hidden="true" focusable="false"');
+      if (!kind || !I || !I.byCode[kind] || I.byCode[kind].noPin || (kind === "FAC-HF" && !provisional)) return pinSvg;
+      return I.pin(kind, 32, provisional).replace('role="img"', 'aria-hidden="true" focusable="false"');
     }
 
     function popupHtml(e) {
       var ne = e.name.ne ? '<span class="np" lang="ne">' + esc(e.name.ne) + "</span>" : "";
       return '<div class="lm-pop"><b>' + esc(e.name.en) + "</b>" + ne +
         (e.place ? "<p>" + esc(e.place) + "</p>" : "") +
+        (e.provisional ? '<p class="lm-prov">' + esc(t("refdir.find.school.approx", { date: e.confirmBy || "" })) + "</p>" : "") +
         '<button type="button" class="lm-inlist" data-id="' + esc(e.id) + '">' + esc(t("refdir.find.inlist")) + "</button></div>";
     }
 
@@ -172,8 +173,8 @@
       pins.clearLayers(); PIN = {};
       (d.pins || []).forEach(function (e) {
         var m = L.marker([e.lat, e.lon], {
-          icon: L.divIcon({ className: "lm-pin", html: pinFor(e.kind), iconSize: [32, 42], iconAnchor: [16, 41], popupAnchor: [0, -36] }),
-          title: e.name.en, alt: e.name.en, keyboard: true, riseOnHover: true, zIndexOffset: 1000
+          icon: L.divIcon({ className: "lm-pin", html: pinFor(e.kind, e.provisional), iconSize: [32, 42], iconAnchor: [16, 41], popupAnchor: [0, -36] }),
+          title: e.name.en, alt: e.name.en, keyboard: true, riseOnHover: true, zIndexOffset: e.provisional ? 500 : 1000
         });
         m.bindPopup(popupHtml(e), { className: "lm-popwrap", maxWidth: 260 });
         m.on("popupopen", function (ev) {
