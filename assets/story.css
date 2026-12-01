@@ -243,6 +243,21 @@ body.story .sv-sand .golinks{margin-top:22px}
 body.story .sv-sand .golinks a{color:var(--sv-teal);font-weight:700}
 
 /* ------------------------------------------------------------- tablet */
+/* Videos (1 Dec 2026): thumbnail cards that load YouTube only when played */
+body.story .vnote{margin:0 0 8px;padding:14px 18px;border-radius:10px;background:var(--sv-sand,#f4ecdf);font-size:15px;line-height:1.55}
+body.story .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:18px 0 6px}
+body.story .vcard{margin:0;background:#fff;border:1px solid rgba(11,59,64,.12);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+body.story .vplay{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#0b3b40;cursor:pointer}
+body.story .vplay img{display:block;width:100%;height:100%;object-fit:cover}
+body.story .vplay .vbtn{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(11,59,64,.86);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+body.story .vplay .vbtn::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+body.story .vplay:hover .vbtn,body.story .vplay:focus-visible .vbtn{background:#c8102e}
+body.story .vplay:focus-visible{outline:3px solid #e8b13c;outline-offset:2px}
+body.story .vframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+body.story .vcard figcaption{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+body.story .vcard figcaption b{font-size:15px;line-height:1.35;color:var(--sv-teal,#0b3b40);text-align:left}
+body.story .vcard figcaption span{font-size:12.5px;color:#5b6b6d}
+
 @media (max-width:1000px){
   body.story{--sv-pad:24px}
   body.story .gov .mid{display:none}
@@ -259,6 +274,11 @@ body.story .sv-sand .golinks a{color:var(--sv-teal);font-weight:700}
 
 /* -------------------------------------------------------------- phone */
 @media (max-width:640px){
+  body.story .vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body.story .vcard figcaption{padding:8px 10px 10px}
+  body.story .vcard figcaption b{font-size:13px}
+  body.story .vplay .vbtn{width:44px;height:44px;margin:-22px 0 0 -22px}
+  body.story .vplay .vbtn::after{left:17px;top:12px;border-width:10px 0 10px 16px}
   body.story{--sv-pad:18px;--sv-r:22px}
   body.story .gov .in{padding:10px var(--sv-pad);gap:10px}
   body.story .gov .id > [data-mark]{flex-basis:40px;width:40px;height:40px}
