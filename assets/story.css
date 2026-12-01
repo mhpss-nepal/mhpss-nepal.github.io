@@ -155,50 +155,64 @@ body.story .hlmini .num{font-size:clamp(21px,1.7vw,26px);color:var(--sv-teal);li
 body.story .hlmini li.lead .num{font-size:34px;color:var(--sv-teal)}
 body.story .hlmini .name{font-size:14px;color:var(--sv-body);line-height:1.35;text-align:left}
 
-/* Helpline cards on Flood Response and the Referral Directory (1 Dec 2026):
-   the number is a button to call -- a pill with a telephone mark -- an icon
-   names the kind of line, the description is set ragged (justified text left
-   wide gaps in a narrow card) and the source sits under a hairline. Markup
-   from tools/nav.py help_block. */
-body.story .hl{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-@media (max-width:980px){ body.story .hl{grid-template-columns:repeat(2,minmax(0,1fr))} body.story .hl .hlc.lead{grid-column:auto} }
-@media (max-width:620px){ body.story .hl{grid-template-columns:minmax(0,1fr);gap:12px} }
-body.story .hlc{border:1px solid var(--sv-line);border-radius:20px;padding:20px 22px 16px;gap:0;
-  transition:transform .15s ease,box-shadow .15s ease}
+/* Helpline cards on Flood Response and the Referral Directory.
+   1 Dec 2026: icon for the kind of line, the number as a call button.
+   2 Dec 2026 (Adib Asrori): compact and centred, six in one row on a laptop;
+   the kind label keeps the same height in every card so that every number
+   sits on one line across the row (three per row on a tablet, two on a
+   phone). What each line is and its source sit in .hlsrc below the row.
+   Markup from tools/nav.py help_block. */
+body.story .hl{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px;align-items:stretch}
+@media (max-width:1099px){ body.story .hl{grid-template-columns:repeat(3,minmax(0,1fr))} body.story .hl .hlc.lead{grid-column:auto} }
+@media (max-width:620px){ body.story .hl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
+body.story .hlc{border:1px solid var(--sv-line);border-radius:20px;padding:18px 12px 16px;gap:0;
+  align-items:center;text-align:center;transition:transform .15s ease,box-shadow .15s ease}
 body.story .hlc:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(8,38,43,.08)}
 body.story .hlc.lead{background:var(--sv-teal);border-color:var(--sv-teal)}
-body.story .hlc .hlhead{display:flex;align-items:center;gap:10px;margin:0 0 14px;min-width:0}
+body.story .hlc .hlhead{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 12px;width:100%;min-width:0}
 body.story .hlc .hlico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
   background:#e6efee;color:var(--sv-teal)}
 body.story .hlc.lead .hlico{background:rgba(255,255,255,.14);color:#fff}
 body.story .hlc .hlico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-body.story .hlc .kind{font-size:11.5px;letter-spacing:.07em;line-height:1.35;color:var(--sv-mute)}
+body.story .hlc .kind{display:flex;align-items:flex-start;justify-content:center;min-height:2.7em;
+  font-size:10.5px;letter-spacing:.07em;line-height:1.35;color:var(--sv-mute);text-align:center}
 body.story .hlc.lead .kind{color:#d6e6e4}
-body.story .hlc .num{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;max-width:100%;
-  margin:0 0 14px;padding:7px 18px 7px 7px;border-radius:999px;background:var(--sv-teal);color:#fff;
-  font-size:clamp(19px,5.6vw,25px);font-weight:800;letter-spacing:.01em;line-height:1.1;text-decoration:none;
+body.story .hlc .num{display:inline-flex;align-items:center;gap:7px;align-self:center;max-width:100%;
+  margin:0 0 12px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--sv-teal);color:#fff;
+  font-size:17px;font-weight:800;letter-spacing:.01em;line-height:1.1;text-decoration:none;
   white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 2px 0 rgba(8,38,43,.12)}
 body.story .hlc .num:hover{background:var(--sv-deep);text-decoration:none}
 body.story .hlc .num:focus-visible{outline:3px solid var(--sv-gold);outline-offset:3px}
-body.story .hlc .num .ph{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+body.story .hlc .num .ph{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
   background:rgba(255,255,255,.16)}
-body.story .hlc .num .ph svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-body.story .hlc.lead .num{background:#fff;color:var(--sv-teal);font-size:clamp(26px,8vw,36px);padding-right:22px}
+body.story .hlc .num .ph svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+body.story .hlc.lead .num{background:#fff;color:var(--sv-teal)}
 body.story .hlc.lead .num:hover{background:#eef5f4}
-body.story .hlc.lead .num .ph{flex-basis:42px;width:42px;height:42px;background:#e6efee}
-body.story .hlc.lead .num .ph svg{width:21px;height:21px}
-body.story .hlc .name{font-size:17px;line-height:1.3;color:var(--sv-ink)}
-body.story .hlc .np{font-size:14.5px;color:var(--sv-body)}
+body.story .hlc.lead .num .ph{background:#e6efee}
+body.story .hlc .name{font-size:15px;line-height:1.3;color:var(--sv-ink);text-align:center}
+body.story .hlc .np{font-size:13px;line-height:1.4;color:var(--sv-body);text-align:center}
 body.story .hlc.lead .name,body.story .hlc.lead .np{color:#fff}
-body.story .hlc .meta{margin:8px 0 14px;font-size:14.5px;line-height:1.55;color:var(--sv-body);
-  text-align:left;hyphens:none}
-body.story .hlc.lead .meta{color:#e3eeec}
-body.story .hlc .from{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--sv-line);
-  font-size:12.5px;line-height:1.5;color:var(--sv-mute);text-align:left}
-body.story .hlc.lead .from{border-top-color:rgba(255,255,255,.18);color:#d6e6e4}
-body.story .hlc.lead .from a{color:#fff}
-@media (max-width:620px){ body.story .hlc{padding:16px 16px 14px} body.story .hlc .hlhead{margin-bottom:12px} }
+@media (max-width:620px){
+  body.story .hlc{padding:14px 10px}
+  body.story .hlc .kind{font-size:10px}
+  body.story .hlc .num{font-size:15px;padding:4px 10px 4px 4px;gap:6px}
+  body.story .hlc .num .ph{flex-basis:24px;width:24px;height:24px}
+  body.story .hlc .name{font-size:14px} body.story .hlc .np{font-size:12.5px}
+}
+@media (max-width:360px){ body.story .hlc .kind{min-height:4.05em} }
+/* the sources and hours, one tap away */
+body.story .hlsrc{margin:14px 0 0;border:1px solid var(--sv-line);border-radius:14px;background:#fff}
+body.story .hlsrc summary{cursor:pointer;padding:12px 18px;font-size:14.5px;font-weight:700;color:var(--sv-teal)}
+body.story .hlsrc summary:focus-visible{outline:3px solid var(--sv-gold);outline-offset:2px}
+body.story .hlsrc dl{margin:0;padding:0 18px 8px}
+body.story .hlsrow{padding:10px 0;border-top:1px solid var(--sv-line)}
+body.story .hlsrc dt{font-size:14.5px;font-weight:700;color:var(--sv-ink)}
+body.story .hlsrc dt a{margin-left:6px;color:var(--sv-teal);white-space:nowrap}
+body.story .hlsrc dd{margin:4px 0 0}
+body.story .hlsrc .meta{margin:0;font-size:14px;line-height:1.55;color:var(--sv-body);text-align:left}
+body.story .hlsrc .from{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--sv-mute);text-align:left}
+body.story .hlsrc .from a{color:var(--sv-teal)}
 body.story .hlnote{text-align:left}
 
 /* ---------------------------------------------------------- what happened */
