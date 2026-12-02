@@ -4,6 +4,7 @@
    Read by assets/referral-find.js on referral-directory.html. Added on
    1 December 2026 (decision of Adib Asrori, MHPSS Inter-Cluster
    Coordination Support): one entry per school, no person named.
+   2 December 2026: 11 Rasuwa schools added (orientation 23-24 Nov).
    Every pin is PROVISIONAL until the school confirms it (confirm_by):
    a school found in OpenStreetMap by name inside its palika keeps that
    point (src osm); every other school sits on a spiral around its
@@ -12,9 +13,9 @@
    tests/referral-icons.test.py checks every pin lies in its palika.
    ===================================================================== */
 window.REFERRAL_SCHOOLS = {
- "read": "2026-12-01",
+ "read": "2026-12-02",
  "confirm_by": "2026-12-31",
- "source": "Participant list of the School Health Nurse MHPSS orientation, October 2026 (Unity in Health, with NSSD, EDCD, local governments and WHO Nepal), shared by WHO Nepal on 1 December 2026. One entry per school; nurses are not named.",
+ "source": "Participant lists of the School Health Nurse MHPSS orientations (Unity in Health, with NSSD, EDCD, local governments and WHO Nepal): October 2026 in Nuwakot, Dhading and Chitwan, shared by WHO Nepal on 1 December 2026; 23-24 November 2026 in Rasuwa, from the updated list of 2 December 2026 (two Rasuwa schools are represented by a trained teacher). One entry per school; no person is named.",
  "role": {
   "services": [
    "PFA",
@@ -1579,6 +1580,170 @@ window.REFERRAL_SCHOOLS = {
    "pin": {
     "lat": 27.80643,
     "lon": 84.57475,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-107",
+   "name": {
+    "en": "Shree Haku Ma. Bi."
+   },
+   "district": "NP0329",
+   "pcode": "NP0329401",
+   "pin": {
+    "lat": 28.21223,
+    "lon": 85.2613,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-108",
+   "name": {
+    "en": "Rasuwa Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329402",
+   "ward": 6,
+   "pin": {
+    "lat": 28.24519,
+    "lon": 85.4917,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-109",
+   "name": {
+    "en": "Shree Bhimsen Basic School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329402",
+   "ward": 5,
+   "pin": {
+    "lat": 28.24901,
+    "lon": 85.48353,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-110",
+   "name": {
+    "en": "Shree Seti Bhumi Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329404",
+   "ward": 1,
+   "pin": {
+    "lat": 28.03918,
+    "lon": 85.22291,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-111",
+   "name": {
+    "en": "Shree Kalika Himalayan Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329404",
+   "ward": 2,
+   "pin": {
+    "lat": 28.043,
+    "lon": 85.21474,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-112",
+   "name": {
+    "en": "Shree Gosaikunda Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329405",
+   "ward": 5,
+   "pin": {
+    "lat": 28.02247,
+    "lon": 85.30985,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-113",
+   "name": {
+    "en": "Shree Narayan Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329405",
+   "ward": 1,
+   "pin": {
+    "lat": 28.02629,
+    "lon": 85.30168,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-114",
+   "name": {
+    "en": "Shree Gautam Buddha Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329405",
+   "ward": 3,
+   "pin": {
+    "lat": 28.01557,
+    "lon": 85.30646,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-115",
+   "name": {
+    "en": "Shree Dada Gaun Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329403",
+   "ward": 2,
+   "pin": {
+    "lat": 28.11039,
+    "lon": 85.19195,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-116",
+   "name": {
+    "en": "Shree Nirku Bhume Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329405",
+   "ward": 2,
+   "pin": {
+    "lat": 28.02882,
+    "lon": 85.31072,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-117",
+   "name": {
+    "en": "Shree Parbati Kunda Secondary School"
+   },
+   "district": "NP0329",
+   "pcode": "NP0329401",
+   "ward": 4,
+   "pin": {
+    "lat": 28.21605,
+    "lon": 85.25313,
     "src": "palika",
     "confirmed": false
    }
