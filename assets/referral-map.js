@@ -160,7 +160,8 @@
       var ne = e.name.ne ? '<span class="np" lang="ne">' + esc(e.name.ne) + "</span>" : "";
       return '<div class="lm-pop"><b>' + esc(e.name.en) + "</b>" + ne +
         (e.place ? "<p>" + esc(e.place) + "</p>" : "") +
-        (e.provisional ? '<p class="lm-prov">' + esc(t("refdir.find.school.approx", { date: e.confirmBy || "" })) + "</p>" : "") +
+        (e.provisional ? '<p class="lm-prov">' + esc(t("refdir.find.school.approx", { date: e.confirmBy || "" })) + "</p>" :
+          e.confirmedOn ? '<p class="lm-prov">' + esc(t("refdir.find.school.confirmed", { date: e.confirmedOn })) + "</p>" : "") +
         '<button type="button" class="lm-inlist" data-id="' + esc(e.id) + '">' + esc(t("refdir.find.inlist")) + "</button></div>";
     }
 

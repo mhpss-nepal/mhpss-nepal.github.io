@@ -55,13 +55,15 @@
   KINDS.forEach(function (x) { BY[x.k] = x; });
 
   /* the pin itself: same outline as the hospital pin, white keyline */
-  /* provisional: a place whose location the place itself has not yet
-     confirmed. Same outline, hollow and dashed, glyph in the colour. */
+  /* provisional: a place that has not yet confirmed itself. Same outline,
+     hollow and dashed, and GREY (3 December 2026): a school pin stays grey
+     until the school confirms, then takes the school colour, solid. */
+  var GREY = "#7b868c";
   function pin(code, size, provisional) {
     var x = BY[code] || BY.OTH, w = size || 32, h = Math.round(w * 42 / 32);
     var body = provisional
-      ? '<path d="M16 41c-1.2-5.6-12-14.6-12-24a12 12 0 1 1 24 0c0 9.4-10.8 18.4-12 24z" fill="#fff" fill-opacity=".92" stroke="' + x.color + '" stroke-width="2.4" stroke-dasharray="3.2 2.2"/>' +
-        GLYPH[x.glyph].replace(/fill="#fff"/g, 'fill="' + x.color + '"').replace(/fill="currentColor"/g, 'fill="#fff"')
+      ? '<path d="M16 41c-1.2-5.6-12-14.6-12-24a12 12 0 1 1 24 0c0 9.4-10.8 18.4-12 24z" fill="#fff" fill-opacity=".92" stroke="' + GREY + '" stroke-width="2.4" stroke-dasharray="3.2 2.2"/>' +
+        GLYPH[x.glyph].replace(/fill="#fff"/g, 'fill="' + GREY + '"').replace(/fill="currentColor"/g, 'fill="#fff"')
       : '<path d="M16 41c-1.2-5.6-12-14.6-12-24a12 12 0 1 1 24 0c0 9.4-10.8 18.4-12 24z" fill="' + x.color + '" stroke="#fff" stroke-width="2"/>' + GLYPH[x.glyph];
     return '<svg viewBox="0 0 32 42" width="' + w + '" height="' + h + '" style="color:' + x.color + '" role="img" aria-label="' + x.en + '">' + body + '</svg>';
   }
@@ -69,11 +71,11 @@
   function chip(code, size, provisional) {
     var x = BY[code] || BY.OTH, s = size || 22;
     var body = provisional
-      ? '<circle cx="16" cy="16.5" r="11" fill="#fff" stroke="' + x.color + '" stroke-width="2" stroke-dasharray="3 2"/>' +
-        GLYPH[x.glyph].replace(/fill="#fff"/g, 'fill="' + x.color + '"').replace(/fill="currentColor"/g, 'fill="#fff"')
+      ? '<circle cx="16" cy="16.5" r="11" fill="#fff" stroke="' + GREY + '" stroke-width="2" stroke-dasharray="3 2"/>' +
+        GLYPH[x.glyph].replace(/fill="#fff"/g, 'fill="' + GREY + '"').replace(/fill="currentColor"/g, 'fill="#fff"')
       : '<circle cx="16" cy="16.5" r="12" fill="' + x.color + '"/>' + GLYPH[x.glyph];
     return '<svg viewBox="4 4.5 24 24" width="' + s + '" height="' + s + '" style="color:' + x.color + '" aria-hidden="true">' + body + '</svg>';
   }
 
-  window.REFDIR_ICONS = { kinds: KINDS, byCode: BY, pin: pin, chip: chip };
+  window.REFDIR_ICONS = { kinds: KINDS, byCode: BY, pin: pin, chip: chip, grey: GREY };
 })();
