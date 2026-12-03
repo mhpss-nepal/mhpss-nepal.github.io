@@ -89,6 +89,17 @@ for e in SCH["entries"]:
 if not SCH.get("confirm_by"):
     bad.append("schools need a confirm_by date")
 
+
+# 3 December 2026: a school pin is grey until the school confirms, then the
+# school colour; confirmation is read from the public shn_status collection
+# (school id and time only)
+_ic = open("assets/referral-icons.js", encoding="utf-8").read()
+_fd = open("assets/referral-find.js", encoding="utf-8").read()
+if 'var GREY = "#7b868c"' not in _ic or "stroke=\"' + GREY" not in _ic:
+    bad.append("a provisional pin must be drawn grey")
+if "documents/shn_status" not in _fd or "provisional: !!(pin && !pin.confirmed && !ok)" not in _fd:
+    bad.append("a confirmed school must leave the grey state")
+
 if bad:
     print("referral icons: FAIL\n  " + "\n  ".join(bad)); sys.exit(1)
 print("referral icons: OK (%d kinds, hospital pin unchanged, sensitive never pinned, %d school pins inside their palikas)" % (len(kinds), len(SCH["entries"])))

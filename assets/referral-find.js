@@ -149,15 +149,41 @@
   /* schools with a trained School Health Nurse (assets/referral-schools.js,
      1 December 2026): one entry per school, no person named; a pin stays
      provisional until the school confirms it */
+  /* which schools have confirmed (3 December 2026): the public shn_status
+     collection holds one document per school that sent its confirmation,
+     with the school id and the time only -- nothing about any person. A
+     confirmed school's pin turns from grey to the school colour. If the
+     read fails the pins simply stay grey. */
+  var SHN_OK = {};
+  function readConfirmations() {
+    if (!window.fetch) return;
+    var url = "https://firestore.googleapis.com/v1/projects/mhpss-nepal-hub/databases/(default)/documents/shn_status" +
+      "?pageSize=300&key=AIzaSyBa0Z1SPwkP-vwA6-icqmC1gIfI0aLOaI8";
+    var got = {};
+    (function page(tok) {
+      fetch(url + (tok ? "&pageToken=" + encodeURIComponent(tok) : "")).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (j) {
+        (j.documents || []).forEach(function (d) {
+          var f = d.fields || {};
+          if (f.school && f.school.stringValue && f.at && f.at.timestampValue) got[f.school.stringValue] = f.at.timestampValue.slice(0, 10);
+        });
+        if (j.nextPageToken) return page(j.nextPageToken);
+        SHN_OK = got; render();
+      }).catch(function () { /* stay grey */ });
+    })("");
+  }
   function schoolEntries() {
     var role = S.role || {};
     return (S.entries || []).map(function (e) {
       var pin = e.pin && typeof e.pin.lat === "number" ? e.pin : null;
+      var ok = SHN_OK[e.id] || "";
       return {
         tier: "school", id: e.id, src: e, name: e.name || {},
         adm2: e.district || null,
         pcode: e.pcode && PAL[e.pcode] ? e.pcode : null,
-        pin: pin, host: "SCH", provisional: !!(pin && !pin.confirmed),
+        pin: pin, host: "SCH", provisional: !!(pin && !pin.confirmed && !ok), confirmedOn: ok,
         services: (role.services || []).slice(), cadres: today(role.cadres), modes: today(role.modes)
       };
     });
@@ -651,7 +677,8 @@
       var p = palikaOf(e);
       if (e.tier === "official" || e.tier === "school") {
         if (e.pin && !e.sensitive) pins.push({ id: e.id, name: e.name, lat: e.pin.lat, lon: e.pin.lon, place: placeText(e), outside: e.adm2 === "outside",
-          kind: e.host || "FAC-HF", provisional: !!e.provisional, confirmBy: e.provisional ? when(S.confirm_by) : "" });
+          kind: e.host || "FAC-HF", provisional: !!e.provisional, confirmBy: e.provisional ? when(S.confirm_by) : "",
+          confirmedOn: e.confirmedOn ? when(e.confirmedOn) : "" });
         if (p) hit[p] = true;
         return;
       }
@@ -699,7 +726,7 @@
         if (x.provisional) prov[x.kind] = true; else if (x.kind !== "FAC-HF") seen[x.kind] = true;
       });
       kk.innerHTML = I.kinds.filter(function (x) { return seen[x.k]; }).map(function (x) {
-        return '<span>' + I.chip(x.k, 16) + "<em>" + x.en + "</em></span>";
+        return '<span>' + I.chip(x.k, 16) + "<em>" + (x.k === "SCH" ? t("refdir.find.key.schoolConfirmed") : x.en) + "</em></span>";
       }).join("") + I.kinds.filter(function (x) { return prov[x.k]; }).map(function (x) {
         return '<span>' + I.chip(x.k, 16, true) + "<em>" + (x.k === "SCH" ? t("refdir.find.key.schoolApprox") : x.en) + "</em></span>";
       }).join("");
@@ -827,6 +854,7 @@
   fillAll();
   if (big) big.textContent = t("refdir.find.bigger");
   render();
+  readConfirmations();
 
   /* for whoever builds the publish step: paint a partner document that has
      not been published, with no network, to see what the filters will do */
