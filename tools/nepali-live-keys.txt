@@ -578,3 +578,8 @@ vid.np.15
 vid.np.16
 vid.np.17
 vid.np.18
+nav.band.referral
+foot.referral
+home.p013
+iec.cmc.lines
+refdir.find.partnerSeedNote
