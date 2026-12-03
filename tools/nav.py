@@ -36,7 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 #
 # np labels are DRAFT, like every other Nepali string on this site. Where the
 # response's own documents use a word, that word is used: प्रतिकार्य,
-# "IEC सामग्री" and रेफरल are the EDCD flood response report's own vocabulary.
+# "IEC सामग्री" and रेफरल are the EDCD flood response report's own vocabulary;
+# सेवा निर्देशिका (Service Directory, 3 Dec 2026) is a draft for the reviewer.
 # They reach the translation worksheet as nav.band.<key>, and the check below
 # refuses a band whose words differ from the dictionary's.
 NAV = [
@@ -44,8 +45,12 @@ NAV = [
     ("contact",   "Contact",            "सम्पर्क",             "contact-us.html"),
     ("flood",     "Flood Response",     "बाढी प्रतिकार्य",    "flood-response.html"),
     ("iec",       "IEC",                "IEC सामग्री",        "iec.html"),
-    ("referral",  "Referral Directory", "रेफरल निर्देशिका",   "referral-directory.html"),
     ("resources", "Resources",          "स्रोत सामग्री",       "resources.html"),
+    # 3 Dec 2026: renamed Referral Directory -> MHPSS Service Directory (Adib).
+    # The page address stays referral-directory.html so every link already
+    # shared (hub, forms, QR sheets, Issue 1) still lands. Moved to keep the
+    # information links alphabetical.
+    ("referral",  "Service Directory",  "सेवा निर्देशिका",    "referral-directory.html"),
     # 30 Nov 2026: the Updates area (a list page plus one page per story),
     # agreed in the redesign of 29 Nov; its first story is MHPSS Nepal Update,
     # Issue 1. Placed alphabetically among the information links.
@@ -228,7 +233,7 @@ def foot_block(key):
     return FOOT
 
 # ------------------------------------------------------------- the helplines
-# The same three helplines stand on Flood Response and on Referral Directory.
+# The same three helplines stand on Flood Response and on the Service Directory.
 # Typed twice, one copy would go stale the day a number changes, and a stale
 # helpline number on a public MHPSS page is worse than none. So they are
 # written once, here, and generated into both pages between

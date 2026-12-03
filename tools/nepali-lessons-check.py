@@ -18,7 +18,7 @@ Blocking (exit 1):
   B4 a short answer option says होइन where the reviewer answered with the verb (lesson 1)
   B5 an English full sentence whose Nepali does not end with the danda, ? or !
   B6 English words left in the Nepali (other than acronyms, names and codes kept on purpose)
-  B7 one English term, one Nepali term across the system (service point, Referral Directory, field
+  B7 one English term, one Nepali term across the system (service point, Service Directory, field
      forms, red flag), so the menu, the forms and the dashboards say the same thing
 Advisory (listed with --all):
   A1 open term conflicts the approvers still have to decide (responder; device उपकरण / फारम)
@@ -59,6 +59,7 @@ TERMS = [
 CONSISTENT = [
     (r"\bservice points?\b", "सेवा बिन्दु", "सेवा केन्द्र"),
     (r"\breferral directory\b", "डाइरेक्टरी", "रेफरल निर्देशिका"),
+    (r"\bservice directory\b", "डाइरेक्टरी", "सेवा निर्देशिका"),   # name since 3 Dec 2026
     (r"\bfield forms?\b", "क्षेत्रीय फारम", "फिल्ड फारम"),
     (r"\bred flags?\b", "रातो संकेत", "खतराको संकेत"),
 ]

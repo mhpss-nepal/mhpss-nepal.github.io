@@ -6,7 +6,7 @@ assert spec is not None and spec.loader is not None
 nav=importlib.util.module_from_spec(spec);spec.loader.exec_module(nav)
 class NavigationCTA(unittest.TestCase):
  def test_order_and_grouping(self):
-  self.assertEqual([r[0] for r in nav.NAV],['home','contact','flood','iec','referral','resources','updates','videos','learning'])
+  self.assertEqual([r[0] for r in nav.NAV],['home','contact','flood','iec','resources','referral','updates','videos','learning'])
   html=nav.top_block('referral')
   self.assertIn('class="nav-middle"',html)
   self.assertIn('class="nav-home"',html)
