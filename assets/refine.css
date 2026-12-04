@@ -67,11 +67,25 @@ body.story .gfoot .sv-notes .fx-about{color:inherit;text-decoration:underline;ma
 body.story .fx-short{text-align:left !important}
 
 /* Home: the photograph sits closer under the title, with less ceiling above
-   the group, on every wide screen; one helpline on the page, the rest one
-   link away. */
-@media (min-width:1001px){
-  body.story .sv-hero-top{min-height:min(900px,calc(57.2vw - max(0px,26.4vw - 275px)))}
-  body.story .sv-hero-top > img{inset:auto;left:0;top:calc(-1 * max(0px,26.4vw - 275px));width:100%;height:auto;aspect-ratio:1920/1181}
+   the group, and is enlarged a little from the left edge so that the group
+   runs from edge to edge (the frame ends at the last person on the right).
+   Below 768 px the photograph stands above the title. One helpline on the
+   page, the rest one link away. */
+@media (min-width:768px){
+  body.story .sv-hero-top{--fx-up:max(0px,27.7vw - 131px - 2.4 * clamp(32px,4.4vw,60px));min-height:min(900px,calc(58vw - var(--fx-up)));overflow:hidden}
+  body.story .sv-hero-top > img{inset:auto;left:0;top:calc(-1 * var(--fx-up));width:104.7%;max-width:none;height:auto;aspect-ratio:1920/1181}
+}
+@media (max-width:767px){
+  body.story .sv-hero-top > img{width:104.7%;max-width:none}
+  body.story .sv-hero-top .sv-cap{top:calc(64.4vw - 34px)}
+  body.story .sv-hero-top .sv-wrap{padding-bottom:84px}
+}
+@media (min-width:641px) and (max-width:767px){
+  body.story .sv-hero-top{display:block;min-height:0}
+  body.story .sv-hero-top > img{position:relative;inset:auto;height:auto;aspect-ratio:1920/1181}
+  body.story .sv-hero-top::before{display:none}
+  body.story .sv-hero-top .sv-wrap{padding-top:22px}
+  body.story .sv-hero-top .sv-cap{bottom:auto;left:auto;right:12px}
 }
 body.story .sv-help:has(.hl-one){margin-top:-44px}
 body.story .sv-help .sv-helpcard:has(.hl-one){display:flex;flex-wrap:wrap;align-items:center;gap:8px 36px;padding:18px 28px}
