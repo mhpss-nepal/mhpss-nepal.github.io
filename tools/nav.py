@@ -209,7 +209,7 @@ FOOT = '''<footer class="gfoot">
 # three closing notices -- who and when, what the site holds, how visits are
 # counted -- into ONE paragraph, so the footer stays short (29 Nov 2026). Same
 # keys, same order; only the wrapping changes. Every other page keeps FOOT.
-STORY_FOOT_KEYS = {"home", "contact", "flood", "iec", "referral", "resources", "updates", "update1", "videos"}
+STORY_FOOT_KEYS = {"home", "contact", "flood", "iec", "referral", "resources", "updates", "update1", "videos", "about"}
 
 def foot_block(key):
     if key in STORY_FOOT_KEYS:

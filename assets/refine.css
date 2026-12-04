@@ -1,0 +1,67 @@
+/* =====================================================================
+   MHPSS Nepal -- plain labels and finished states
+   ---------------------------------------------------------------------
+   Loaded by Home, Resources, Contact and About this website (4 Dec 2026).
+   The layout, palette, photographs and components stay as they are.
+   1. Sentence case: no tracked capitals in labels and chips; a label that
+      only repeats the heading under it is not shown.
+   2. Unfinished states and notes about the site's own rules are not shown
+      on the pages; sources, data and privacy sit on About this website.
+   3. Text that runs to three lines or fewer is left-aligned (refine.js
+      measures it); longer text stays justified, never hyphenated.
+   ===================================================================== */
+
+/* 1. Sentence case everywhere: no tracked capitals. */
+body.story *{text-transform:none !important}
+body.story .sv-kick,
+body.story .sv-stamp span,
+body.story .state,
+body.story .phead .eyebrow,
+body.story .cb-role,
+body.story .role h3,
+body.story .insight b,
+body.story .gfoot h4,
+body.story .topline .tl-l,
+body.story .gov .place,
+body.story .fid-t span,
+body.story .mg-format,
+body.story .mg-meta span{letter-spacing:0 !important}
+
+/* A label that only repeats the heading under it, or the masthead, goes. */
+body.story .sv-hero .sv-stamp{display:none}
+body.story .phead .eyebrow{display:none}
+body.story .sv-kick:has(+ .sv-h2){display:none}
+/* The one label that says what kind of item follows is kept, in plain type. */
+body.story .sv-cur .sv-kick:has(+ .sv-h2){display:block;font-size:15px;font-weight:600}
+/* A label standing alone was doing a heading's job: it gets a heading's size. */
+body.story .sv-kick:not(:has(+ .sv-h2)){font-size:clamp(22px,2.4vw,28px);font-weight:800;line-height:1.2;margin-bottom:10px;color:var(--sv-teal,#0e3b43)}
+
+/* Status notes: plain small text, not capitalised pills. */
+body.story .sv-sand .state,
+body.story .act .state{background:none !important;border:0 !important;padding:0 !important;border-radius:0 !important;
+  font-size:14px;font-weight:600;color:var(--sv-kick,#8a510b) !important;display:block;margin-top:10px}
+body.story .cb-role{font-size:14px;font-weight:600}
+body.story .role h3{font-size:18px;color:var(--hc-ink,#1f2a2c)}
+body.story .insight b{font-size:15px}
+body.story .mg-format{font-size:11.5px}
+
+/* 2. Unfinished states and notes about the site's own rules are not shown. */
+body.story .sv-band .src,            /* "To be confirmed ... would be a claim, not a record" */
+body.story .sv-mission .src,         /* "To be agreed ..." */
+body.story .sv-news > .note,         /* "Each activity will open its own page once ..." */
+body.story .role .who,               /* contact name "To be confirmed" */
+body.story .role.lead + .none,
+body.story .sec2 > .src[data-i18n="contact.p002"],
+body.story .cb-slot.open{display:none !important}
+
+/* Contact: the coordination email address sits where the placeholder was. */
+body.story .role .fx-mail{display:block;margin:4px 0 2px;font-size:17px;font-weight:600;color:var(--sv-teal,#0e3b43);text-decoration:underline;overflow-wrap:break-word}
+
+/* The footer keeps who convenes the site and the date; the rest moves to
+   "About this website". */
+body.story .gfoot .sv-notes [data-i18n="foot.privacy"],
+body.story .gfoot .sv-notes [data-i18n="foot.visits"]{display:none}
+body.story .gfoot .sv-notes .fx-about{color:inherit;text-decoration:underline;margin-left:.6em}
+
+/* 3. Text alignment: only text that runs past three lines is justified. */
+body.story .fx-short{text-align:left !important}
