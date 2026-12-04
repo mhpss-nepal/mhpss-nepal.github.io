@@ -1,7 +1,7 @@
 /* =====================================================================
    MHPSS Nepal -- plain labels and finished states
    ---------------------------------------------------------------------
-   Loaded by Home, Resources, Contact and About this website (4 Dec 2026).
+   Loaded by every public page (4 Dec 2026).
    The layout, palette, photographs and components stay as they are.
    1. Sentence case: no tracked capitals in labels and chips; a label that
       only repeats the heading under it is not shown.
@@ -94,3 +94,93 @@ body.story .hlmini.hl-one{display:block}
 body.story .hlmini.hl-one li{flex-direction:row;align-items:baseline;gap:14px;border:0;padding:0}
 body.story .hlmini.hl-one .name{font-size:15.5px}
 body.story .sv-help .sv-helpcard:has(.hl-one) .golinks{margin:0}
+
+/* Flood Response and Videos. */
+/* Section headings stand without a number on every page: the sections are
+   not steps. */
+body.story .sec2 > h2 .no{display:none}
+/* Small labels in plain type, a little larger now that they are not capitals. */
+body.story .facts .f .k,
+body.story .fig > h4,
+body.story .declist .dg > b,
+body.story .hlc .kind,
+body.story .srclist .lang,
+body.story .t2 th{letter-spacing:0 !important}
+body.story .facts .f .k,
+body.story .declist .dg > b{font-size:13px}
+body.story .fig > h4{font-size:15px}
+body.story .hlc .kind{font-size:11.5px}
+/* Not shown until there is something to show: guidance not yet published,
+   a meeting schedule not yet agreed. "Taking part" keeps its place under
+   the section's own heading. */
+body.story .sec2#guidance,
+body.story #meetings .twocol > div:first-child,
+body.story #meetings .twocol > div:last-child > h3{display:none}
+/* How the website handles its own records is set out on About this website. */
+body.story #method .twocol,
+body.story .sec2 .hlnote{display:none}
+/* A sources line under a row of cards gets the same air as the other notes. */
+body.story .sec2 > .src{margin-top:14px}
+
+/* Service Directory and IEC materials: plain labels, as on the other pages. */
+/* Small labels: no tracking; the helpline kind is set a little larger now
+   that it is no longer in capitals. */
+body.story .hlc .kind,
+body.story .finder .fl,
+body.story .palist .dh,
+body.story .wft th,
+body.story .fig > h4,
+body.story .fgroup h3 .fdemo{letter-spacing:0 !important}
+body.story .hlc .kind{font-size:11.5px}
+body.story .palist .dh{font-size:13px}
+/* The status of a listing is plain text beside its heading, not a pill. */
+body.story .fgroup h3 .fdemo{background:none;color:var(--sv-kick,#8a510b);padding:0;border-radius:0;font-size:13.5px;font-weight:600}
+/* Names, tags and other one-phrase items are never stretched to both margins. */
+body.story .fc-h b,
+body.story .fc-h .np,
+body.story .forgs > li > b,
+body.story .fschools li span,
+body.story .fschool-pl summary,
+body.story .fc-says summary,
+body.story .fc-page,
+body.story .fchips li,
+body.story .fgroup h3,
+body.story .hlpill,
+body.story .iecmeta dt{text-align:left}
+body.story .fig .insight b{text-align:left}
+
+/* Updates and each issue: the issue line (number and month) stays, in plain
+   type under the title; product and section labels in plain type; photo
+   captions left-aligned. */
+body.story .up-hero .sv-wrap{display:flex;flex-direction:column;align-items:flex-start}
+body.story .up-hero .sv-stamp{display:block;order:3;margin-top:8px}
+body.story .up-hero .sv-stamp span{background:none;padding:0;border-radius:0;color:#fff;font-size:16px;font-weight:600;text-shadow:0 1px 10px rgba(8,38,43,.6)}
+body.story .up-prod .lbl{background:none;padding:0;border-radius:0;font-size:14px;font-weight:600;letter-spacing:0}
+body.story .up-prod h4{font-size:14px;letter-spacing:0}
+body.story .up-year,
+body.story .up-pager a span{letter-spacing:0}
+body.story .up-days figcaption,
+body.story .up-prod .vis figcaption{text-align:left}
+
+/* Reference pages (architecture, method, who sees what, layer 3 position):
+   labels and table headings in sentence case without tracking; layer and
+   status words in plain type instead of badges. */
+body:not(.story) .topline .tl-l,
+body:not(.story) .jump .lab,
+body:not(.story) main > .eyebrow,
+body:not(.story) .page-h .eyebrow,
+body:not(.story) th,
+body:not(.story) table.lv thead th,
+body:not(.story) main .pill,
+body:not(.story) main .est,
+body:not(.story) h2.sec .n,
+body:not(.story) .ans .who{text-transform:none;letter-spacing:0}
+body:not(.story) .jump .lab{font-size:13px}
+body:not(.story) main > .eyebrow,
+body:not(.story) .page-h .eyebrow{font-size:14px;font-weight:600}
+body:not(.story) th,
+body:not(.story) table.lv thead th{font-size:13px}
+body:not(.story) main .pill{display:block;background:none;padding:0;border-radius:0;font-size:14px;font-weight:700;color:var(--slate)}
+body:not(.story) main h3 .est{display:block;background:none;padding:0;border-radius:0;font-size:14px;font-weight:700;margin-top:2px}
+body:not(.story) h2.sec .n,
+body:not(.story) .ans .who{font-size:13px}
