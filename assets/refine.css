@@ -65,3 +65,18 @@ body.story .gfoot .sv-notes .fx-about{color:inherit;text-decoration:underline;ma
 
 /* 3. Text alignment: only text that runs past three lines is justified. */
 body.story .fx-short{text-align:left !important}
+
+/* Home: the photograph sits closer under the title, with less ceiling above
+   the group, on every wide screen; one helpline on the page, the rest one
+   link away. */
+@media (min-width:1001px){
+  body.story .sv-hero-top{min-height:min(900px,calc(57.2vw - max(0px,26.4vw - 275px)))}
+  body.story .sv-hero-top > img{inset:auto;left:0;top:calc(-1 * max(0px,26.4vw - 275px));width:100%;height:auto;aspect-ratio:1920/1181}
+}
+body.story .sv-help:has(.hl-one){margin-top:-44px}
+body.story .sv-help .sv-helpcard:has(.hl-one){display:flex;flex-wrap:wrap;align-items:center;gap:8px 36px;padding:18px 28px}
+body.story .sv-help .sv-helpcard:has(.hl-one) > div:last-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 36px;flex:1 1 auto}
+body.story .hlmini.hl-one{display:block}
+body.story .hlmini.hl-one li{flex-direction:row;align-items:baseline;gap:14px;border:0;padding:0}
+body.story .hlmini.hl-one .name{font-size:15.5px}
+body.story .sv-help .sv-helpcard:has(.hl-one) .golinks{margin:0}

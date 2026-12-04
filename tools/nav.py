@@ -280,10 +280,11 @@ def icon(name):
 
 def help_block(key):
     if key == "home":
-        # the home page carries the numbers only, and sends the reader on to
-        # the full cards -- same data, so it cannot disagree with them
-        out = ['<ul class="hlmini">']
-        for k, css, tel, shown, np, ic in HELPLINES:
+        # 4 Dec 2026: the home page carries the first line only (the crisis
+        # line) and sends the reader on to the full cards -- same data, so it
+        # cannot disagree with them
+        out = ['<ul class="hlmini hl-one">']
+        for k, css, tel, shown, np, ic in HELPLINES[:1]:
             out.append('  <li%s><a class="num" href="tel:%s" data-i18n-skip>%s</a>'
                        '<span class="name" data-i18n="hl.%s.name"></span></li>'
                        % ((' class="%s"' % css) if css else "", tel, shown, k))
