@@ -247,6 +247,10 @@ def foot_block(key):
 # point, to the coordination team); cmcnepal.org.np did not print it when read
 # that day, and its card says so.
 #
+# 5 Dec 2026 (Adib Asrori): every number stays, and each card says whether the
+# coordination team has confirmed it (CHECKED) or not yet. The coordination
+# hub keeps its own rule (only confirmed numbers) for staff lists.
+#
 # 1 Dec 2026 (Adib Asrori): the cards were redrawn so the number reads as a
 # button to call rather than a bare figure -- an icon for the kind of line,
 # the number in a pill with a telephone mark, the description set ragged
@@ -260,6 +264,11 @@ HELPLINES = [
     ("1098", "",     "1098",        "1098",          None,                              "child"),
     ("1115", "",     "1115",        "1115",          None,                              "health"),
 ]
+
+# Numbers the coordination team has confirmed. 1166: published by WHO Nepal and
+# UN Nepal (National Suicide Prevention Helpline, Mental Hospital Lagankhel),
+# the same basis as the hub's list. Add a key here once its number is confirmed.
+CHECKED = {"1166"}
 
 # Line icons, drawn for this site (24-unit grid, stroke only, no fill), so the
 # cards carry no third-party artwork. aria-hidden: the kind label says it.
@@ -301,6 +310,7 @@ def help_block(key):
         out.append('    <div class="hlhead">%s<span class="kind" data-i18n="hl.%s.kind"></span></div>' % (icon(ic), k))
         out.append('    <a class="num" href="tel:%s" data-i18n-skip><span class="ph">%s</span><span class="dg">%s</span></a>' % (tel, PHONE, shown))
         out.append('    <span class="name" data-i18n="hl.%s.name"></span>' % k)
+        out.append('    <span class="hlchk %s" data-i18n="hl.chk.%s"></span>' % (("ok", "ok") if k in CHECKED else ("no", "no")))
         if np:
             out.append('    <span class="np" lang="ne" data-i18n-skip>%s</span>' % np)
         out.append('  </div>')
@@ -313,7 +323,7 @@ def help_block(key):
         out.append('      <dd><p class="meta" data-i18n="hl.%s.meta"></p><p class="from" data-i18n="hl.%s.from" data-i18n-html></p></dd></div>' % (k, k))
     out.append('  </dl>')
     out.append('</details>')
-    out.append('<p class="hlnote" data-i18n="hl.note"></p>')
+    out.append('<p class="hlnote"><span data-i18n="hl.note"></span> <span data-i18n="hl.chk.note"></span></p>')
     return "\n".join(out)
 
 # ------------------------------------------------------------------- machinery
