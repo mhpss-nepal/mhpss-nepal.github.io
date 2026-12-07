@@ -5,6 +5,8 @@
    1 December 2026 (decision of Adib Asrori, MHPSS Inter-Cluster
    Coordination Support): one entry per school, no person named.
    2 December 2026: 11 Rasuwa schools added (orientation 23-24 Nov).
+   8 December 2026: Kamaladevi Secondary School (Belkotgadhi, Nuwakot)
+   added, reported missing from the list by Unity in Health on 7 Dec.
    Every pin is PROVISIONAL until the school confirms it (confirm_by):
    a school found in OpenStreetMap by name inside its palika keeps that
    point (src osm); every other school sits on a spiral around its
@@ -1744,6 +1746,20 @@ window.REFERRAL_SCHOOLS = {
    "pin": {
     "lat": 28.21605,
     "lon": 85.25313,
+    "src": "palika",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "shn-118",
+   "name": {
+    "en": "Kamaladevi Secondary School"
+   },
+   "district": "NP0328",
+   "pcode": "NP0328302",
+   "pin": {
+    "lat": 27.8161,
+    "lon": 85.1389,
     "src": "palika",
     "confirmed": false
    }
