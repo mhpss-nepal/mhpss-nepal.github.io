@@ -159,6 +159,29 @@
      coordination team has checked and published, from the school's own answer or from Unity in Health's
      correction. A published pin is drawn at that place and solid; until then the approximate pin stays. */
   var SHN_PIN = {};
+  /* withdrawn schools (8 December 2026): Unity in Health may take a school off the list, for example when its
+     nurse did not attend the training. The public shn_withdrawn collection says only whether a school is
+     withdrawn; such a school is left off the map and the lists until it is restored. */
+  var SHN_OUT = {};
+  function readWithdrawn() {
+    if (!window.fetch) return;
+    var url = "https://firestore.googleapis.com/v1/projects/mhpss-nepal-hub/databases/(default)/documents/shn_withdrawn" +
+      "?pageSize=300&key=AIzaSyBa0Z1SPwkP-vwA6-icqmC1gIfI0aLOaI8";
+    var got = {};
+    (function page(tok) {
+      fetch(url + (tok ? "&pageToken=" + encodeURIComponent(tok) : "")).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (j) {
+        (j.documents || []).forEach(function (d) {
+          var f = d.fields || {};
+          if (f.school && f.school.stringValue && f.withdrawn && f.withdrawn.booleanValue === true) got[f.school.stringValue] = 1;
+        });
+        if (j.nextPageToken) return page(j.nextPageToken);
+        SHN_OUT = got; render();
+      }).catch(function () { /* keep every school */ });
+    })("");
+  }
   function readPins() {
     if (!window.fetch) return;
     var url = "https://firestore.googleapis.com/v1/projects/mhpss-nepal-hub/databases/(default)/documents/shn_pins" +
@@ -200,7 +223,7 @@
   }
   function schoolEntries() {
     var role = S.role || {};
-    return (S.entries || []).map(function (e) {
+    return (S.entries || []).filter(function (e) { return !SHN_OUT[e.id]; }).map(function (e) {
       var pin = e.pin && typeof e.pin.lat === "number" ? e.pin : null;
       var ok = SHN_OK[e.id] || "";
       if (SHN_PIN[e.id]) pin = { lat: SHN_PIN[e.id].lat, lon: SHN_PIN[e.id].lon, confirmed: true };
@@ -881,6 +904,7 @@
   render();
   readConfirmations();
   readPins();
+  readWithdrawn();
 
   /* for whoever builds the publish step: paint a partner document that has
      not been published, with no network, to see what the filters will do */
