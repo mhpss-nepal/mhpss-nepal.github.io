@@ -155,6 +155,30 @@
      confirmed school's pin turns from grey to the school colour. If the
      read fails the pins simply stay grey. */
   var SHN_OK = {};
+  /* checked locations (8 December 2026): the public shn_pins collection holds, per school, the location the
+     coordination team has checked and published, from the school's own answer or from Unity in Health's
+     correction. A published pin is drawn at that place and solid; until then the approximate pin stays. */
+  var SHN_PIN = {};
+  function readPins() {
+    if (!window.fetch) return;
+    var url = "https://firestore.googleapis.com/v1/projects/mhpss-nepal-hub/databases/(default)/documents/shn_pins" +
+      "?pageSize=300&key=AIzaSyBa0Z1SPwkP-vwA6-icqmC1gIfI0aLOaI8";
+    var got = {};
+    (function page(tok) {
+      fetch(url + (tok ? "&pageToken=" + encodeURIComponent(tok) : "")).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (j) {
+        (j.documents || []).forEach(function (d) {
+          var f = d.fields || {}, num = function (v) { return v ? Number(v.doubleValue != null ? v.doubleValue : v.integerValue) : NaN; };
+          var lat = num(f.lat), lon = num(f.lon);
+          if (f.school && f.school.stringValue && isFinite(lat) && isFinite(lon) && lat > 26 && lat < 31 && lon > 80 && lon < 89) got[f.school.stringValue] = { lat: lat, lon: lon };
+        });
+        if (j.nextPageToken) return page(j.nextPageToken);
+        SHN_PIN = got; render();
+      }).catch(function () { /* keep the approximate pins */ });
+    })("");
+  }
   function readConfirmations() {
     if (!window.fetch) return;
     var url = "https://firestore.googleapis.com/v1/projects/mhpss-nepal-hub/databases/(default)/documents/shn_status" +
@@ -179,6 +203,7 @@
     return (S.entries || []).map(function (e) {
       var pin = e.pin && typeof e.pin.lat === "number" ? e.pin : null;
       var ok = SHN_OK[e.id] || "";
+      if (SHN_PIN[e.id]) pin = { lat: SHN_PIN[e.id].lat, lon: SHN_PIN[e.id].lon, confirmed: true };
       return {
         tier: "school", id: e.id, src: e, name: e.name || {},
         adm2: e.district || null,
@@ -855,6 +880,7 @@
   if (big) big.textContent = t("refdir.find.bigger");
   render();
   readConfirmations();
+  readPins();
 
   /* for whoever builds the publish step: paint a partner document that has
      not been published, with no network, to see what the filters will do */
