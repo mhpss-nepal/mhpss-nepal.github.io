@@ -36,7 +36,7 @@ ISSUES = [
     # 10 Dec 2026: a feature story in the Updates area, not a numbered issue.
     # `key` names its dictionary keys (upd.msp.*); `n` only orders the list and the pagers.
     dict(n=2, page="updates-msp-journey.html", year=2026, key="msp",
-         card=("assets/updates/msp-journey/tot-group-800.jpg", 800, 533, "mj.alt.hero", "center 45%")),
+         card=("assets/updates/msp-journey/tot-room-800.jpg", 800, 600, "mj.alt.hero", "center 55%")),
     dict(n=1, page="updates-issue-1.html", year=2026,
          card=("assets/updates/issue-1/plenary-room-800.jpg", 800, 600, "u1.alt.ref", "center 55%")),
          # 1 Dec 2026: the group photo became the home hero, so the card shows the

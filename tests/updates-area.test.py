@@ -75,12 +75,13 @@ for f in have:
     if b"Exif" in b[:4096]:
         fail.append("%s still carries EXIF data" % f)
 
-# 10 Dec 2026: the MSP roll-out story. Photographs cleared by the coordination support
-# for this page: WHO Country Office Nepal photographs of ToT 1 (9 and 10 December) and
-# CMC-Nepal photographs of the 4-5 November workshops, taken with participants' consent.
-CLEARED_MSP = {"tot-group-1600.jpg", "tot-group-800.jpg", "tot-michelle-800.jpg", "tot-cofacilitators-800.jpg",
-               "tot-groupwork-800.jpg", "tot-flipchart-800.jpg", "tot-day2-reflection-800.jpg",
-               "tot-donor-roleplay-800.jpg", "nov-treasure-hunt-800.jpg", "nov-group-work-800.jpg",
+# 10 Dec 2026: the MSP roll-out story. WHO Country Office Nepal photographs are cleared
+# for WHO platforms only (Communications, 4 Dec 2026), so this page carries none of them
+# until Communications agrees; it uses the coordination support's own ToT 1 photographs
+# (9-10 December) and CMC-Nepal photographs of the 4-5 November workshops.
+CLEARED_MSP = {"tot-room-1600.jpg", "tot-room-800.jpg", "tot-welcome-800.jpg", "tot-manual-800.jpg",
+               "tot-msp-intro-800.jpg", "tot-day2-reflection-800.jpg", "tot-donor-roleplay-800.jpg",
+               "tot-donor-room-800.jpg", "nov-treasure-hunt-800.jpg", "nov-group-work-800.jpg",
                "nov-group-photo-800.jpg"}
 d2 = os.path.join(ROOT, "assets", "updates", "msp-journey")
 have2 = set(os.listdir(d2))
