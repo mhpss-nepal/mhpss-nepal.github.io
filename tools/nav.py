@@ -87,7 +87,7 @@ JUMP = {}
 # strip, and light the band item of the page they preview.
 BAND_ON = {"preview": "referral",
            # each story page lights the Updates item of the list it belongs to
-           "update1": "updates"}
+           "update1": "updates", "mspjourney": "updates"}
 
 # Every visible string in these blocks is a dictionary key (assets/i18n-strings.js)
 # and the elements are written EMPTY, as on every keyed page: the dictionary is
@@ -209,7 +209,7 @@ FOOT = '''<footer class="gfoot">
 # three closing notices -- who and when, what the site holds, how visits are
 # counted -- into ONE paragraph, so the footer stays short (29 Nov 2026). Same
 # keys, same order; only the wrapping changes. Every other page keeps FOOT.
-STORY_FOOT_KEYS = {"home", "contact", "flood", "iec", "referral", "resources", "updates", "update1", "videos", "about"}
+STORY_FOOT_KEYS = {"home", "contact", "flood", "iec", "referral", "resources", "updates", "update1", "mspjourney", "videos", "about"}
 
 def foot_block(key):
     if key in STORY_FOOT_KEYS:
