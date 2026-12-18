@@ -33,6 +33,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Newest first. Photos carry no participant's face until consent is confirmed.
 #   card: the picture on the home card and on the list (src, w, h, alt key, focus)
 ISSUES = [
+    # 18 Dec 2026: Issue 2, care for those who help (keys upd.i2.*); the card shows the
+    # MSP training plenary, an organiser's own photograph, faces small and turned away
+    dict(n=3, page="updates-issue-2.html", year=2026, key="i2",
+         card=("assets/updates/issue-2/tot-plenary-800.jpg", 800, 600, "u2.alt.tot", "center 50%")),
     # 10 Dec 2026: a feature story in the Updates area, not a numbered issue.
     # `key` names its dictionary keys (upd.msp.*); `n` only orders the list and the pagers.
     dict(n=2, page="updates-msp-journey.html", year=2026, key="msp",
