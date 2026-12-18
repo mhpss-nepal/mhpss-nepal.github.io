@@ -24,5 +24,6 @@ contact-us.html keyed
 updates.html keyed
 updates-issue-1.html keyed
 updates-msp-journey.html keyed
+updates-issue-2.html keyed
 # The field forms moved to the sibling repository `form` on 17 Sep 2026 and
 # are gated there.

@@ -336,3 +336,69 @@ body.story .room-grid span{font-size:14px;line-height:1.3;font-weight:600;color:
 }
 @media (max-width:640px){ body.story .room-grid span{font-size:13px;padding:4px 9px} body.story .room-grid .grp{gap:6px} }
 body.story .mj-nov{padding:0 0 4px}
+
+/* ---- Issue 2 (December 2026): care for helpers, MSP training, coordination ----
+   u2-* blocks only, so no other page changes. One code base for desktop and
+   phone: grids fold to two or one column under 980 px and 620 px. */
+body.story .u2-hero > img{object-position:center 62%}
+body.story .u2-hero .sv-cap{font-style:italic}
+body.story .u2-lead{padding:104px 0 84px}
+body.story .u2-lead .up-iss p{text-align:justify;hyphens:manual}
+body.story .u2-when{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px!important}
+body.story .u2-when span{font-size:13px;font-weight:700;line-height:1.2;padding:5px 11px;border-radius:999px;background:#2c5a61;color:#f3c77a}
+body.story .u2-when span + span{color:#d6e3e1}
+body.story .u2-every{padding:72px 0 24px}
+body.story .u2-ev{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+body.story .u2-ev li{background:#fff;border:1px solid var(--sv-line);border-radius:var(--sv-r);overflow:hidden;display:flex;flex-direction:column}
+body.story .u2-ev img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+body.story .u2-ev span{padding:14px 16px 16px;font-size:15.5px;line-height:1.45;font-weight:600;color:var(--sv-teal);text-align:center}
+body.story .u2-help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+body.story .u2-help > div{background:var(--sv-sand);border-radius:var(--sv-r);padding:20px 24px}
+body.story .u2-help h3{margin:0;font-size:18px;font-weight:800;color:var(--sv-teal)}
+body.story .u2-help p{margin:6px 0 0;font-size:15.5px;line-height:1.6;color:var(--sv-body);text-align:justify;hyphens:manual}
+body.story .u2-src{margin:16px 0 0;font-size:13px;line-height:1.5;color:var(--sv-mute);text-align:justify;hyphens:manual}
+body.story .u2-tot{padding:48px 0 24px}
+body.story .u2-feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;margin-top:22px;align-items:start}
+body.story .u2-feat .sv-ph{margin:0;height:300px;position:relative}
+body.story .u2-feat figcaption{position:absolute;left:12px;right:12px;bottom:12px;font-size:12.5px;font-style:italic;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+body.story .u2-feat .sv-lede{text-align:justify;hyphens:manual}
+body.story .u2-feat .sv-lede + .sv-lede{margin-top:14px}
+body.story .u2-figs{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.story .u2-figs li{background:#fff;border:1px solid var(--sv-line);border-radius:var(--sv-r);padding:16px 18px}
+body.story .u2-figs b{display:block;font-size:32px;line-height:1;font-weight:800;color:var(--sv-teal)}
+body.story .u2-figs span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:var(--sv-body)}
+body.story .u2-asks{margin-top:18px;display:grid;grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,3fr));gap:16px;align-items:stretch}
+body.story .u2-asks h3{margin:0;font-size:18px;line-height:1.3;font-weight:800;color:var(--sv-teal);align-self:center}
+body.story .u2-asks ul{display:contents;list-style:none}
+body.story .u2-asks li{background:var(--sv-cream);border-left:5px solid var(--sv-gold);border-radius:0 14px 14px 0;padding:14px 16px;font-size:15px;line-height:1.45;color:var(--sv-body)}
+body.story .u2-dir{margin:44px 0 0;background:var(--sv-teal);color:#fff;border-radius:var(--sv-r);padding:28px 32px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;align-items:center}
+body.story .u2-date{background:var(--sv-gold);color:var(--sv-teal);border-radius:18px;text-align:center;padding:16px 8px}
+body.story .u2-date span{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+body.story .u2-date b{display:block;font-size:40px;line-height:1.05;font-weight:800;margin:4px 0}
+body.story .u2-dir h2{margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#fff}
+body.story .u2-dir p{margin:8px 0 16px;font-size:16px;line-height:1.6;color:#e4eeee;text-align:justify;hyphens:manual}
+body.story .u2-across{padding:56px 0 16px}
+body.story .u2-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+body.story .u2-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--sv-line);border-top:5px solid var(--sv-teal);border-radius:var(--sv-r);padding:20px 20px 22px;text-decoration:none;color:inherit}
+body.story a.u2-card:hover{border-color:var(--sv-gold);border-top-color:var(--sv-gold)}
+body.story .u2-card h3{margin:0;min-height:2.6em;font-size:18px;line-height:1.3;font-weight:800;color:var(--sv-teal);text-align:center}
+body.story .u2-card p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--sv-body);text-align:center}
+body.story .u2-cal{margin:40px 0 40px;background:#fff;border:1px solid var(--sv-line);border-radius:var(--sv-r);padding:22px 26px}
+body.story .u2-cal h2{margin:0;font-size:21px;font-weight:800;color:var(--sv-teal)}
+body.story .u2-cal ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.story .u2-cal li{border-left:4px solid var(--sv-gold);padding:2px 0 2px 14px}
+body.story .u2-cal b{display:block;font-size:17px;font-weight:800;color:var(--sv-kick)}
+body.story .u2-cal span{display:block;margin-top:4px;font-size:15px;line-height:1.45;font-weight:600;color:var(--sv-teal)}
+@media (max-width:980px){
+  body.story .u2-ev,body.story .u2-figs,body.story .u2-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.story .u2-asks{grid-template-columns:1fr}
+  body.story .u2-feat{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:620px){
+  body.story .u2-help,body.story .u2-cal ol{grid-template-columns:1fr}
+  body.story .u2-dir{grid-template-columns:1fr;padding:22px 20px;gap:16px}
+  body.story .u2-date{max-width:200px}
+  body.story .u2-ev span{font-size:14.5px;padding:10px 12px 12px}
+  body.story .u2-card h3{min-height:0}
+  body.story .u2-cards{grid-template-columns:1fr}
+}

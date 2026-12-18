@@ -25,7 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def read(p): return open(os.path.join(ROOT, p), encoding="utf-8").read()
 fail = []
 
-PAGES = {"updates.html": "updates", "updates-issue-1.html": "update1", "updates-msp-journey.html": "mspjourney"}
+PAGES = {"updates.html": "updates", "updates-issue-1.html": "update1", "updates-msp-journey.html": "mspjourney",
+         "updates-issue-2.html": "update2"}
 for p, key in PAGES.items():
     t = read(p)
     for need in ('<body class="story">', 'href="assets/story.css"', 'href="assets/updates.css"',
@@ -44,8 +45,8 @@ if 'href="form/preview/referral-directory.html"' not in u1:
 if u1.count('href="https://forms.cloud.microsoft/e/jn3Vg5TLkA"') < 1:
     fail.append("updates-issue-1.html: the contribution form link is missing or changed")
 # Latest activities opens with the NEWEST story of the Updates area (the first entry of
-# tools/updates.py ISSUES): the MSP roll-out story since 10 Dec 2026.
-if '<a class="sv-card up-card" href="updates-msp-journey.html">' not in read("index.html"):
+# tools/updates.py ISSUES): MHPSS Nepal Update Issue 2 since 18 Dec 2026.
+if '<a class="sv-card up-card" href="updates-issue-2.html">' not in read("index.html"):
     fail.append("index.html: Latest activities does not open with the newest story card")
 
 css = re.sub(r"/\*.*?\*/", " ", read("assets/updates.css"), flags=re.S)
